@@ -580,7 +580,7 @@
             background: var(--surface);
         }
 
-        /* --- MONOCHROME EDITORIAL INVOICE & RECEIPT STYLING --- */
+        /* --- MONOCHROME EDITORIAL INVOICE & RECEIPT (3:4 / 1080x1440 PORTRAIT RATIO) --- */
         .invoice-outer {
             margin-top: 48px;
             display: none;
@@ -588,21 +588,23 @@
         }
 
         .invoice-card {
-            width: 800px;
+            width: 780px;
+            min-height: 1040px; /* Exact 3:4 (1080x1440) aspect ratio */
             margin: 0 auto;
             background: #FFFFFF;
             color: #000000;
             position: relative;
             border: 1px solid #E5E5E5;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.12);
             overflow: hidden;
-            padding-bottom: 0;
+            display: flex;
+            flex-direction: column;
         }
 
         .inv-header {
             background: #000000;
             color: #FFFFFF;
-            padding: 40px 52px;
+            padding: 46px 56px 42px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -615,19 +617,20 @@
         }
 
         .inv-brand-lockup img {
-            height: 44px;
+            height: 46px;
             width: auto;
             display: block;
             flex-shrink: 0;
         }
 
         .inv-meta-bar {
-            background: #F7F7F7;
+            background: #FAFAFA;
             border-bottom: 1px solid #E5E5E5;
-            padding: 26px 52px;
-            display: grid;
-            grid-template-columns: 1.2fr 1fr 1.2fr;
-            gap: 24px;
+            padding: 28px 56px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 32px;
         }
 
         .inv-meta-col {
@@ -636,9 +639,10 @@
             gap: 4px;
         }
 
-        .inv-meta-col.bordered {
-            border-left: 1px solid #E0E0E0;
-            padding-left: 24px;
+        .inv-meta-right {
+            display: flex;
+            gap: 32px;
+            text-align: right;
         }
 
         .inv-badge {
@@ -648,7 +652,7 @@
             font-weight: 700;
             text-transform: uppercase;
             display: inline-block;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.8px;
         }
         .badge-paid {
             background: #FFFFFF;
@@ -660,9 +664,16 @@
             border: 1px solid #FFFFFF;
         }
 
+        .inv-body-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 36px 56px 32px;
+        }
+
         .inv-table {
-            width: calc(100% - 104px);
-            margin: 32px 52px 28px;
+            width: 100%;
+            margin: 0 0 32px;
             border-collapse: collapse;
         }
         .inv-table thead tr {
@@ -670,7 +681,7 @@
         }
         .inv-table th {
             text-align: left;
-            padding: 13px 14px;
+            padding: 14px 16px;
             font-size: 10px;
             color: #FFFFFF;
             text-transform: uppercase;
@@ -678,8 +689,8 @@
             font-weight: 700;
         }
         .inv-table td {
-            padding: 16px 14px;
-            border-bottom: 1px solid #E5E5E5;
+            padding: 18px 16px;
+            border-bottom: 1px solid #EAEAEA;
             font-size: 13px;
             font-weight: 500;
             color: #000000;
@@ -688,9 +699,31 @@
             background: #FAFAFA;
         }
 
+        .inv-bottom-push {
+            margin-top: auto;
+        }
+
+        .inv-summary-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 32px;
+            padding-top: 16px;
+            margin-bottom: 30px;
+        }
+
+        .inv-sign-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #E5E5E5;
+        }
+
         .inv-terms-strip {
-            margin: 0 52px 28px;
-            padding: 16px 20px;
+            flex: 1;
+            padding: 14px 18px;
             background: #FAFAFA;
             border-left: 3px solid #000000;
             font-size: 11px;
@@ -698,13 +731,36 @@
             line-height: 1.6;
         }
 
+        .inv-sign-box {
+            text-align: right;
+            min-width: 175px;
+            padding-bottom: 4px;
+        }
+
         .inv-footer-area {
             background: #000000;
             color: #FFFFFF;
-            padding: 26px 52px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            padding: 32px 56px;
+            display: grid;
+            grid-template-columns: 1.2fr 1.2fr 0.9fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .inv-footer-heading {
+            margin: 0 0 8px;
+            font-size: 9px;
+            font-weight: 700;
+            color: #737373;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .inv-footer-line {
+            margin: 0 0 3px;
+            font-size: 11px;
+            color: #E5E5E5;
+            font-weight: 500;
         }
 
         /* Toast */
@@ -1345,6 +1401,27 @@
                </div>`
             : '';
 
+        // Shared Footer HTML (Contact Us + Follow Us in Footer Only)
+        const sharedFooterHtml = `
+            <div class="inv-footer-area">
+                <div>
+                    <p style="margin:0 0 4px; font-weight:700; font-size:13px; color:#FFFFFF; letter-spacing:2px; text-transform:uppercase;">BRANDFLY</p>
+                    <p style="margin:0 0 10px; font-size:9px; color:#A3A3A3; letter-spacing:2px; text-transform:uppercase;">Make Your Brand Fly</p>
+                    <p style="margin:0; font-size:10px; color:#737373;">Jamalpur (Munger), Bihar</p>
+                </div>
+                <div>
+                    <p class="inv-footer-heading">Contact Us</p>
+                    <p class="inv-footer-line">+91 7352185767</p>
+                    <p class="inv-footer-line">Brandflyindia@gmail.com</p>
+                </div>
+                <div style="text-align:right;">
+                    <p class="inv-footer-heading">Follow Us</p>
+                    <p class="inv-footer-line" style="font-weight:700; color:#FFFFFF;">@Brandflyindia</p>
+                    <p style="margin:4px 0 0; font-size:10px; color:#737373;">Instagram</p>
+                </div>
+            </div>`;
+
+        // Invoice Card (3:4 / 1080x1440 Portrait Ratio)
         const area = document.getElementById('invoiceArea');
         area.style.display = 'block';
         area.innerHTML = `
@@ -1353,93 +1430,95 @@
                     <div class="inv-brand-lockup">
                         <img src="${BRAND_LOGO}" alt="BrandFly" border="0">
                         <div>
-                            <p style="margin:0; font-size:22px; font-weight:700; color:#FFFFFF; letter-spacing:2px; line-height:1.1; text-transform:uppercase;">BRANDFLY</p>
-                            <p style="margin:4px 0 0; font-size:9px; font-weight:500; color:#A3A3A3; letter-spacing:3px; text-transform:uppercase;">Make Your Brand Fly</p>
+                            <p style="margin:0; font-size:24px; font-weight:700; color:#FFFFFF; letter-spacing:2.5px; line-height:1.1; text-transform:uppercase;">BRANDFLY</p>
+                            <p style="margin:5px 0 0; font-size:9px; font-weight:500; color:#A3A3A3; letter-spacing:3.2px; text-transform:uppercase;">Make Your Brand Fly</p>
                         </div>
                     </div>
                     <div style="text-align:right; display:flex; flex-direction:column; justify-content:center; align-items:flex-end;">
-                        <p style="margin:0 0 2px; font-size:10px; font-weight:700; color:#A3A3A3; text-transform:uppercase; letter-spacing:2px;">Tax / Billing Invoice</p>
-                        <p style="margin:0 0 10px; font-size:20px; font-weight:700; color:#FFFFFF; letter-spacing:0.5px;">#${invNo}</p>
+                        <p style="margin:0 0 4px; font-size:10px; font-weight:700; color:#A3A3A3; text-transform:uppercase; letter-spacing:2.5px;">Invoice</p>
+                        <p style="margin:0 0 12px; font-size:21px; font-weight:700; color:#FFFFFF; letter-spacing:0.5px;">#${invNo}</p>
                         <div><span class="inv-badge ${balance <= 0 ? 'badge-paid' : 'badge-due'}">${status} INVOICE</span></div>
                     </div>
                 </div>
 
                 <div class="inv-meta-bar">
                     <div class="inv-meta-col">
-                        <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.5px;">Billed To</p>
-                        <p style="margin:0; font-weight:700; font-size:15px; color:#000000;">${customer}</p>
-                        <p style="margin:0; color:#525252; font-size:12px;">+91 ${mobile || '—'}</p>
+                        <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Billed To</p>
+                        <p style="margin:0; font-weight:700; font-size:17px; color:#000000;">${customer}</p>
+                        <p style="margin:2px 0 0; color:#525252; font-size:13px;">+91 ${mobile || '—'}</p>
                     </div>
-                    <div class="inv-meta-col bordered">
-                        <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.5px;">Invoice Details</p>
-                        <p style="margin:0; font-weight:700; font-size:13px; color:#000000;">Date: ${displayDate}</p>
-                        <p style="margin:0; color:#525252; font-size:12px;">Mode: ${paymentMode}</p>
-                    </div>
-                    <div class="inv-meta-col bordered">
-                        <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.5px;">Agency Contact</p>
-                        <p style="margin:0; font-weight:700; font-size:12px; color:#000000;">Brandflyindia@gmail.com</p>
-                        <p style="margin:0; color:#525252; font-size:12px;">IG: @Brandflyindia</p>
+                    <div class="inv-meta-right">
+                        <div class="inv-meta-col">
+                            <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Date of Issue</p>
+                            <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${displayDate}</p>
+                        </div>
+                        <div class="inv-meta-col" style="border-left:1px solid #E0E0E0; padding-left:28px;">
+                            <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Payment Mode</p>
+                            <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${paymentMode}</p>
+                        </div>
                     </div>
                 </div>
 
-                <table class="inv-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Service Description</th>
-                            <th style="text-align:center;">Qty</th>
-                            <th style="text-align:center;">Rate</th>
-                            <th style="text-align:center;">Disc</th>
-                            <th style="text-align:right;">Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody>${itemsHtml}</tbody>
-                </table>
+                <div class="inv-body-main">
+                    <table class="inv-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Service Description</th>
+                                <th style="text-align:center;">Qty</th>
+                                <th style="text-align:center;">Rate</th>
+                                <th style="text-align:center;">Disc</th>
+                                <th style="text-align:right;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>${itemsHtml}</tbody>
+                    </table>
 
-                <div style="padding: 8px 52px 28px; display:flex; justify-content:space-between; align-items:flex-end; gap:24px;">
-                    <div style="width:48%;">
-                        ${qrSectionHtml}
-                    </div>
-                    <div style="width:48%;">
-                        <div style="border:1px solid #E5E5E5; border-radius:8px; overflow:hidden;">
-                            <div style="padding:20px 22px; background:#FAFAFA;">
-                                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#525252;">
-                                    <span>Subtotal</span><span style="font-weight:700; color:#000000;">₹${calc.subtotal.toLocaleString()}</span>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#525252;">
-                                    <span>Tax (GST 18%)</span><span style="font-weight:700; color:#000000;">₹${calc.totalTax.toLocaleString()}</span>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#525252;">
-                                    <span>Global Discount</span><span style="font-weight:700; color:#000000;">-₹${calc.disc.toLocaleString()}</span>
-                                </div>
-                                ${paidRowHtml}
-                                <div style="display:flex; justify-content:space-between; font-size:12px; color:#737373;">
-                                    <span>Net Invoice Total</span><span style="font-weight:700; color:#000000;">₹${calc.finalNet.toLocaleString()}</span>
+                    <div class="inv-bottom-push">
+                        <div class="inv-summary-grid">
+                            <div style="width:48%;">
+                                ${qrSectionHtml}
+                            </div>
+                            <div style="width:48%;">
+                                <div style="border:1px solid #E5E5E5; border-radius:8px; overflow:hidden;">
+                                    <div style="padding:22px 24px; background:#FAFAFA;">
+                                        <div style="display:flex; justify-content:space-between; margin-bottom:11px; font-size:12px; color:#525252;">
+                                            <span>Subtotal</span><span style="font-weight:700; color:#000000;">₹${calc.subtotal.toLocaleString()}</span>
+                                        </div>
+                                        <div style="display:flex; justify-content:space-between; margin-bottom:11px; font-size:12px; color:#525252;">
+                                            <span>Tax (GST 18%)</span><span style="font-weight:700; color:#000000;">₹${calc.totalTax.toLocaleString()}</span>
+                                        </div>
+                                        <div style="display:flex; justify-content:space-between; margin-bottom:11px; font-size:12px; color:#525252;">
+                                            <span>Global Discount</span><span style="font-weight:700; color:#000000;">-₹${calc.disc.toLocaleString()}</span>
+                                        </div>
+                                        ${paidRowHtml}
+                                        <div style="display:flex; justify-content:space-between; padding-top:10px; border-top:1px solid #E5E5E5; font-size:12px; color:#525252;">
+                                            <span>Net Invoice Total</span><span style="font-weight:700; color:#000000;">₹${calc.finalNet.toLocaleString()}</span>
+                                        </div>
+                                    </div>
+                                    <div style="background:#000000; color:#FFFFFF; padding:20px 24px; display:flex; justify-content:space-between; align-items:center;">
+                                        <span style="font-weight:700; font-size:10px; color:#A3A3A3; text-transform:uppercase; letter-spacing:1.8px;">${balance <= 0 ? 'Total Settled' : 'Balance Due'}</span>
+                                        <span style="font-weight:700; font-size:26px; color:#FFFFFF; letter-spacing:-0.5px;">₹${(balance <= 0 ? calc.finalNet : balance).toLocaleString()}</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div style="background:#000000; color:#FFFFFF; padding:18px 22px; display:flex; justify-content:space-between; align-items:center;">
-                                <span style="font-weight:700; font-size:10px; color:#A3A3A3; text-transform:uppercase; letter-spacing:1.5px;">${balance <= 0 ? 'Total Settled' : 'Balance Due'}</span>
-                                <span style="font-weight:700; font-size:24px; color:#FFFFFF; letter-spacing:-0.5px;">₹${(balance <= 0 ? calc.finalNet : balance).toLocaleString()}</span>
+                        </div>
+
+                        <div class="inv-sign-row">
+                            ${notesHTML}
+                            <div class="inv-sign-box">
+                                <p style="margin:0 0 4px; font-size:13px; font-weight:700; color:#000000; letter-spacing:1.5px; text-transform:uppercase;">BrandFly</p>
+                                <div style="height:1px; background:#000000; width:130px; margin:8px 0 6px auto;"></div>
+                                <p style="margin:0; font-size:9px; font-weight:700; color:#737373; text-transform:uppercase; letter-spacing:1.5px;">Authorized Signatory</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                ${notesHTML}
-
-                <div class="inv-footer-area">
-                    <div style="text-align:left;">
-                        <p style="margin:0 0 3px; font-weight:700; font-size:12px; color:#FFFFFF; letter-spacing:1px; text-transform:uppercase;">BrandFly • Make Your Brand Fly</p>
-                        <p style="margin:0; font-size:11px; color:#A3A3A3;">Brandflyindia@gmail.com  |  IG: @Brandflyindia  |  +91 7352185767</p>
-                    </div>
-                    <div style="text-align:right;">
-                        <p style="margin:0 0 3px; font-size:10px; color:#FFFFFF; font-weight:700; text-transform:uppercase; letter-spacing:1.5px;">Digitally Verified</p>
-                        <p style="margin:0; font-size:10px; color:#A3A3A3;">Jamalpur (Munger), Bihar</p>
-                    </div>
-                </div>
+                ${sharedFooterHtml}
             </div>`;
 
-        // Payment Receipt Generation
+        // Payment Receipt Card (3:4 / 1080x1440 Portrait Ratio)
         const receiptArea = document.getElementById('receiptArea');
         receiptArea.style.display = 'block';
         receiptArea.innerHTML = `
@@ -1448,82 +1527,84 @@
                     <div class="inv-brand-lockup">
                         <img src="${BRAND_LOGO}" alt="BrandFly" border="0">
                         <div>
-                            <p style="margin:0; font-size:22px; font-weight:700; color:#FFFFFF; letter-spacing:2px; line-height:1.1; text-transform:uppercase;">BRANDFLY</p>
-                            <p style="margin:4px 0 0; font-size:9px; font-weight:500; color:#A3A3A3; letter-spacing:3px; text-transform:uppercase;">Make Your Brand Fly</p>
+                            <p style="margin:0; font-size:24px; font-weight:700; color:#FFFFFF; letter-spacing:2.5px; line-height:1.1; text-transform:uppercase;">BRANDFLY</p>
+                            <p style="margin:5px 0 0; font-size:9px; font-weight:500; color:#A3A3A3; letter-spacing:3.2px; text-transform:uppercase;">Make Your Brand Fly</p>
                         </div>
                     </div>
                     <div style="text-align:right; display:flex; flex-direction:column; justify-content:center; align-items:flex-end;">
-                        <p style="margin:0 0 2px; font-size:10px; font-weight:700; color:#A3A3A3; text-transform:uppercase; letter-spacing:2px;">Official Payment Receipt</p>
-                        <p style="margin:0 0 10px; font-size:20px; font-weight:700; color:#FFFFFF; letter-spacing:0.5px;">#${recNo}</p>
+                        <p style="margin:0 0 4px; font-size:10px; font-weight:700; color:#A3A3A3; text-transform:uppercase; letter-spacing:2.5px;">Payment Receipt</p>
+                        <p style="margin:0 0 12px; font-size:21px; font-weight:700; color:#FFFFFF; letter-spacing:0.5px;">#${recNo}</p>
                         <div><span class="inv-badge badge-paid">✓ RECEIVED</span></div>
                     </div>
                 </div>
 
                 <div class="inv-meta-bar">
                     <div class="inv-meta-col">
-                        <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.5px;">Received From</p>
-                        <p style="margin:0; font-weight:700; font-size:15px; color:#000000;">${customer}</p>
-                        <p style="margin:0; color:#525252; font-size:12px;">+91 ${mobile || '—'}</p>
+                        <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Received From</p>
+                        <p style="margin:0; font-weight:700; font-size:17px; color:#000000;">${customer}</p>
+                        <p style="margin:2px 0 0; color:#525252; font-size:13px;">+91 ${mobile || '—'}</p>
                     </div>
-                    <div class="inv-meta-col bordered">
-                        <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.5px;">Payment Details</p>
-                        <p style="margin:0; font-weight:700; font-size:13px; color:#000000;">Date: ${displayDate}</p>
-                        <p style="margin:0; color:#525252; font-size:12px;">Channel: ${paymentMode}</p>
-                    </div>
-                    <div class="inv-meta-col bordered">
-                        <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.5px;">Agency Contact</p>
-                        <p style="margin:0; font-weight:700; font-size:12px; color:#000000;">Brandflyindia@gmail.com</p>
-                        <p style="margin:0; color:#525252; font-size:12px;">IG: @Brandflyindia</p>
-                    </div>
-                </div>
-
-                <table class="inv-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Service Description</th>
-                            <th style="text-align:center;">Qty</th>
-                            <th style="text-align:center;">Rate</th>
-                            <th style="text-align:center;">Disc</th>
-                            <th style="text-align:right;">Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody>${itemsHtml}</tbody>
-                </table>
-
-                <div style="padding: 8px 52px 28px; display:flex; justify-content:space-between; align-items:flex-end; gap:24px;">
-                    <div style="width:46%;">
-                        <div style="background:#FAFAFA; padding:22px; border-radius:8px; border:1px solid #E5E5E5;">
-                            <p style="margin:0 0 6px; font-weight:700; font-size:10px; color:#737373; text-transform:uppercase; letter-spacing:1.5px;">Payment Verification</p>
-                            <p style="margin:0 0 4px; font-weight:700; font-size:15px; color:#000000;">Settled via ${paymentMode}</p>
-                            <p style="margin:0; font-size:11px; color:#525252;">Invoice Ref: #${invNo}</p>
+                    <div class="inv-meta-right">
+                        <div class="inv-meta-col">
+                            <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Payment Date</p>
+                            <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${displayDate}</p>
                         </div>
-                    </div>
-                    <div style="width:48%;">
-                        <div style="background:#000000; padding:24px; border-radius:8px; color:#FFFFFF;">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size:12px; color:#A3A3A3;">
-                                <span>Invoice Total</span><span style="color:#FFFFFF; font-weight:700;">₹${calc.finalNet.toLocaleString()}</span>
-                            </div>
-                            <div style="border-top:1px solid #333333; padding-top:16px; display:flex; justify-content:space-between; align-items:center;">
-                                <span style="font-weight:700; font-size:10px; text-transform:uppercase; color:#A3A3A3; letter-spacing:1.5px;">Amount Received</span>
-                                <span style="font-weight:700; font-size:26px; color:#FFFFFF; letter-spacing:-0.5px;">₹${calc.finalNet.toLocaleString()}</span>
-                            </div>
+                        <div class="inv-meta-col" style="border-left:1px solid #E0E0E0; padding-left:28px;">
+                            <p style="margin:0 0 4px; color:#737373; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Channel</p>
+                            <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${paymentMode}</p>
                         </div>
                     </div>
                 </div>
 
-                ${notesHTML}
+                <div class="inv-body-main">
+                    <table class="inv-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Service Description</th>
+                                <th style="text-align:center;">Qty</th>
+                                <th style="text-align:center;">Rate</th>
+                                <th style="text-align:center;">Disc</th>
+                                <th style="text-align:right;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>${itemsHtml}</tbody>
+                    </table>
 
-                <div class="inv-footer-area">
-                    <div style="text-align:left;">
-                        <p style="margin:0 0 3px; font-weight:700; font-size:12px; color:#FFFFFF; letter-spacing:1px; text-transform:uppercase;">BrandFly • Make Your Brand Fly</p>
-                        <p style="margin:0; font-size:11px; color:#A3A3A3;">Brandflyindia@gmail.com  |  IG: @Brandflyindia  |  +91 7352185767</p>
-                    </div>
-                    <div style="text-align:right;">
-                        <p style="margin:0 0 3px; font-size:10px; color:#FFFFFF; font-weight:700; text-transform:uppercase; letter-spacing:1.5px;">Official Payment Record</p>
-                        <p style="margin:0; font-size:10px; color:#A3A3A3;">Jamalpur (Munger), Bihar</p>
+                    <div class="inv-bottom-push">
+                        <div class="inv-summary-grid">
+                            <div style="width:46%;">
+                                <div style="background:#FAFAFA; padding:24px; border-radius:8px; border:1px solid #E5E5E5;">
+                                    <p style="margin:0 0 6px; font-weight:700; font-size:10px; color:#737373; text-transform:uppercase; letter-spacing:1.8px;">Payment Verification</p>
+                                    <p style="margin:0 0 6px; font-weight:700; font-size:16px; color:#000000;">Settled via ${paymentMode}</p>
+                                    <p style="margin:0; font-size:11px; color:#525252;">Invoice Ref: <b style="color:#000000;">#${invNo}</b></p>
+                                </div>
+                            </div>
+                            <div style="width:48%;">
+                                <div style="background:#000000; padding:26px; border-radius:8px; color:#FFFFFF;">
+                                    <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size:12px; color:#A3A3A3;">
+                                        <span>Invoice Total</span><span style="color:#FFFFFF; font-weight:700;">₹${calc.finalNet.toLocaleString()}</span>
+                                    </div>
+                                    <div style="border-top:1px solid #333333; padding-top:18px; display:flex; justify-content:space-between; align-items:center;">
+                                        <span style="font-weight:700; font-size:10px; text-transform:uppercase; color:#A3A3A3; letter-spacing:1.8px;">Amount Received</span>
+                                        <span style="font-weight:700; font-size:28px; color:#FFFFFF; letter-spacing:-0.5px;">₹${calc.finalNet.toLocaleString()}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="inv-sign-row">
+                            ${notesHTML}
+                            <div class="inv-sign-box">
+                                <p style="margin:0 0 4px; font-size:13px; font-weight:700; color:#000000; letter-spacing:1.5px; text-transform:uppercase;">BrandFly</p>
+                                <div style="height:1px; background:#000000; width:130px; margin:8px 0 6px auto;"></div>
+                                <p style="margin:0; font-size:9px; font-weight:700; color:#737373; text-transform:uppercase; letter-spacing:1.5px;">Official Receipt Record</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                ${sharedFooterHtml}
             </div>`;
 
         // Render Clean Borderless QR Codes
