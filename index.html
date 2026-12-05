@@ -3,190 +3,746 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>ALGUM CREATIONS | HYPER-PREMIUM BILLING</title>
+    <title>BRANDFLY | INVOICE PORTAL</title>
 
     <!-- External Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap');
 
         :root {
-            /* 2026 Modern Vibe - Ultra Premium Palette */
-            --brand: #EAAA00; /* Sophisticated Gold */
-            --brand-dark: #C68E00;
-            --brand-gradient: linear-gradient(135deg, #F5D061 0%, #EAAA00 100%);
-            --brand-soft: #FDF9EE;
-            
-            --success: #059669;
-            --success-soft: #ECFDF5;
-            --danger: #E11D48;
-            --danger-soft: #FFF1F2;
-            
-            --bg: #F4F4F5; /* Sleek light gray bg */
-            --card: #FFFFFF;
-            --text: #09090B; /* Near black for extreme crispness */
-            --text-soft: #71717A;
-            --border: #E4E4E7;
-            
-            /* Refined layered shadows for depth without muddiness */
-            --shadow-sm: 0 2px 4px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.04);
-            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
-            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.05);
-            --shadow-float: 0 30px 60px rgba(0,0,0,0.08);
-            
-            --glass: rgba(255, 255, 255, 0.95);
-            --radius-sm: 12px;
-            --radius-md: 16px;
-            --radius-lg: 24px;
+            --bg: #F5F5F5;
+            --surface: #FFFFFF;
+            --surface-alt: #FAFAFA;
+            --ink: #000000;
+            --ink-secondary: #525252;
+            --ink-muted: #737373;
+            --border: #E5E5E5;
+            --border-strong: #000000;
+            --inverse-bg: #000000;
+            --inverse-ink: #FFFFFF;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.08);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
         }
 
         [data-theme="dark"] {
-            --bg: #09090B;
-            --card: #18181B;
-            --text: #FAFAFA;
-            --text-soft: #A1A1AA;
-            --border: #27272A;
-            --brand-soft: rgba(234, 170, 0, 0.1);
-            --glass: rgba(24, 24, 27, 0.85);
-            --shadow-sm: 0 2px 4px rgba(0,0,0,0.2);
-            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.3);
-            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.4);
-            --shadow-float: 0 30px 60px rgba(0,0,0,0.5);
+            --bg: #050505;
+            --surface: #0F0F0F;
+            --surface-alt: #171717;
+            --ink: #FFFFFF;
+            --ink-secondary: #A3A3A3;
+            --ink-muted: #737373;
+            --border: #262626;
+            --border-strong: #FFFFFF;
+            --inverse-bg: #FFFFFF;
+            --inverse-ink: #000000;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.65);
         }
 
-        * { box-sizing: border-box; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-        
-        body { 
-            background-color: var(--bg); color: var(--text); margin: 0; padding: 40px 20px; 
-            display: flex; flex-direction: column; align-items: center; min-height: 100vh; 
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(234, 170, 0, 0.03) 0, transparent 50%), 
-                radial-gradient(at 100% 100%, rgba(0, 0, 0, 0.02) 0, transparent 50%); 
-            background-attachment: fixed;
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            margin: 0;
+            padding: 36px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
         }
 
         .app-container {
-            width: 100%; max-width: 900px; background: var(--glass); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
-            border-radius: var(--radius-lg); box-shadow: var(--shadow-float); padding: 48px; 
-            border: 1px solid rgba(255, 255, 255, 0.1); position: relative; overflow: hidden;
+            width: 100%;
+            max-width: 920px;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
             margin-bottom: 20px;
+        }
+
+        /* Dedicated Black Header Bar for White BrandFly Logo */
+        .brand-topbar {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 36px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1F1F1F;
+            position: relative;
+        }
+
+        .brand-identity {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .brand-identity img {
+            height: 76px;
+            width: auto;
+            object-fit: contain;
+            object-position: left center;
+            display: block;
+        }
+
+        .brand-tagline {
+            margin: 0;
+            color: #A3A3A3;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: #141414;
+            border: 1px solid #2E2E2E;
+            height: 42px;
+            padding: 0 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .icon-btn:hover {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
+        }
+
+        .app-body {
+            padding: 40px 48px 48px;
+            position: relative;
         }
 
         /* Auto Save Indicator */
         .auto-save-badge {
-            position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
-            background: var(--success-soft); color: var(--success);
-            padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 700;
-            display: flex; align-items: center; gap: 6px; border: 1px solid rgba(5, 150, 105, 0.2);
-            opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 10;
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            background: #000000;
+            color: #FFFFFF;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #333333;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: var(--shadow-md);
         }
-        .auto-save-badge::before { content: ""; width: 6px; height: 6px; background: var(--success); border-radius: 50%; }
 
-        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; border-bottom: 1px solid var(--border); padding-bottom: 32px; position: relative; }
-        .header h1 { margin: 0; font-size: 32px; font-weight: 800; background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; }
-        .header p { margin: 8px 0 0; color: var(--text-soft); font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
-
-        .header-btns { display: flex; gap: 12px; }
-        .theme-btn, .reset-btn { background: var(--card); border: 1px solid var(--border); width: 44px; height: 44px; border-radius: var(--radius-sm); cursor: pointer; color: var(--text); font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
-        .theme-btn:hover, .reset-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-        .reset-btn:hover { background: var(--danger-soft); color: var(--danger); border-color: rgba(225, 29, 72, 0.2); }
-
-        .section-label { font-size: 12px; font-weight: 800; color: var(--text-soft); text-transform: uppercase; margin: 40px 0 24px; display: flex; align-items: center; gap: 16px; letter-spacing: 1.5px; }
-        .section-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
-        .input-group { display: flex; flex-direction: column; gap: 8px; }
-        label { font-size: 12px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        input, select { padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 15px; font-weight: 500; outline: none; background: var(--bg); color: var(--text); width: 100%; transition: all 0.2s ease; }
-        input:focus, select:focus { border-color: var(--brand); background: var(--card); box-shadow: 0 0 0 4px var(--brand-soft); }
-
-        .mobile-input-wrapper { display: flex; align-items: center; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); overflow: hidden; transition: all 0.2s ease; }
-        .mobile-input-wrapper:focus-within { border-color: var(--brand); background: var(--card); box-shadow: 0 0 0 4px var(--brand-soft); }
-        .mobile-input-wrapper.valid { border-color: var(--success); box-shadow: 0 0 0 4px var(--success-soft); }
-        .mobile-prefix { background: transparent; color: var(--text-soft); font-weight: 700; padding: 14px 0 14px 16px; font-size: 15px; }
-        .mobile-input-wrapper input { border: none; border-radius: 0; box-shadow: none; background: transparent; padding-left: 12px; }
-        .mobile-input-wrapper input:focus { box-shadow: none; }
-
-        .btn-sync { background: var(--text); color: var(--card); border: none; padding: 14px 20px; border-radius: var(--radius-sm); font-weight: 700; font-size: 14px; cursor: pointer; height: 52px; width: 100%; box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .btn-sync:hover { background: var(--brand); color: #000; transform: translateY(-1px); }
-        .btn-sync:active { transform: translateY(1px); }
-
-        .item-row { display: grid; grid-template-columns: 2.5fr 0.7fr 1fr 1fr 48px; gap: 16px; margin-bottom: 16px; align-items: flex-end; background: var(--card); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-        .btn-remove { background: var(--danger-soft); color: var(--danger); border: 1px solid transparent; height: 50px; border-radius: var(--radius-sm); cursor: pointer; font-weight: 400; font-size: 24px; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
-        .btn-remove:hover { background: var(--danger); color: white; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3); }
-
-        .gst-toggle-card { display: flex; justify-content: space-between; align-items: center; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); margin-top: 32px; box-shadow: var(--shadow-sm); }
-        
-        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--border); transition: .3s; border-radius: 34px; }
-        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .3s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        input:checked + .slider { background: var(--brand); }
-        input:checked + .slider:before { transform: translateX(22px); }
-
-        .breakdown-card { background: var(--text); color: var(--card); border-radius: var(--radius-lg); padding: 40px; margin: 40px 0; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
-        .breakdown-card::after { content: "SUMMARY"; position: absolute; top: -15px; right: -15px; font-size: 100px; font-weight: 900; color: rgba(255,255,255,0.03); pointer-events: none; letter-spacing: -2px; }
-        .breakdown-row { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 15px; opacity: 0.8; font-weight: 500; }
-        .total-row { border-top: 1px solid rgba(255,255,255,0.15); margin-top: 24px; padding-top: 24px; font-weight: 800; font-size: 36px; color: var(--brand); letter-spacing: -1px; align-items: center; }
-
-        .quick-pay-section { background: var(--card); border: 1px solid var(--border); padding: 40px; border-radius: var(--radius-lg); margin: 40px 0; position: relative; box-shadow: var(--shadow-md); }
-        .quick-pay-label { position: absolute; top: -14px; left: 40px; background: var(--text); color: var(--card); padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
-        #quickPayAmount { font-size: 40px; font-weight: 800; text-align: center; color: var(--text); border: none; border-bottom: 2px solid var(--border); height: 80px; margin-bottom: 32px; border-radius: 0; background: transparent; padding: 0; }
-        #quickPayAmount:focus { border-bottom-color: var(--brand); box-shadow: none; }
-
-        /* --- PREMIUM INVOICE STYLING (2026 Minimalist Luxury) --- */
-        .invoice-outer { margin-top: 60px; display: none; }
-        .invoice-card { 
-            width: 800px; margin: 0 auto; background: #FFFFFF; color: #09090B; 
-            position: relative; border: 1px solid #E4E4E7; box-shadow: 0 40px 80px rgba(0,0,0,0.08);
-            overflow: hidden; padding-bottom: 60px; border-radius: 0px; 
+        .auto-save-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: #FFFFFF;
+            border-radius: 50%;
         }
-        
-        .inv-header { padding: 60px 60px 40px; display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #F4F4F5; }
-        .inv-brand-box { display: flex; flex-direction: column; gap: 8px; }
-        
-        .inv-badge { padding: 6px 16px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; display: inline-block; letter-spacing: 1px; }
-        .badge-paid { background: #ECFDF5; color: #059669; }
-        .badge-due { background: #FFF1F2; color: #E11D48; }
-        
-        .inv-table { width: calc(100% - 120px); margin: 40px 60px; border-collapse: collapse; }
-        .inv-table th { text-align: left; padding: 16px 0; font-size: 11px; color: #71717A; text-transform: uppercase; border-bottom: 1px solid #09090B; letter-spacing: 1px; font-weight: 700; }
-        .inv-table td { padding: 20px 0; border-bottom: 1px solid #F4F4F5; font-size: 14px; font-weight: 500; color: #27272A; }
 
-        .inv-footer-area { padding: 40px 60px 0; display: flex; justify-content: space-between; align-items: flex-end; }
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            margin: 40px 0 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            letter-spacing: 2px;
+        }
 
-        .btn-action { padding: 16px 24px; border-radius: var(--radius-sm); border: none; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.2s ease; }
-        .btn-main { background: var(--text); color: var(--card); width: 100%; box-shadow: var(--shadow-md); }
-        .btn-main:hover { background: var(--brand); color: #000; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-        
-        #toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--card); padding: 16px 32px; border-radius: 30px; font-size: 14px; font-weight: 600; display: none; z-index: 10000; box-shadow: var(--shadow-float); border: 1px solid rgba(255,255,255,0.1); }
+        .section-label:first-child {
+            margin-top: 0;
+        }
 
-        #tutorialOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(9, 9, 11, 0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; }
-        .tut-card { background: var(--card); width: 100%; max-width: 480px; border-radius: var(--radius-lg); padding: 48px; box-shadow: var(--shadow-float); border: 1px solid var(--border); }
+        .section-label::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, select {
+            padding: 13px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            background: var(--surface-alt);
+            color: var(--ink);
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--border-strong);
+            background: var(--surface);
+        }
+
+        .mobile-input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface-alt);
+            overflow: hidden;
+        }
+
+        .mobile-input-wrapper:focus-within {
+            border-color: var(--border-strong);
+            background: var(--surface);
+        }
+
+        .mobile-input-wrapper.valid {
+            border-color: var(--border-strong);
+            box-shadow: inset 0 0 0 1px var(--border-strong);
+        }
+
+        .mobile-prefix {
+            color: var(--ink-secondary);
+            font-weight: 700;
+            padding: 13px 0 13px 16px;
+            font-size: 14px;
+        }
+
+        .mobile-input-wrapper input {
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            padding-left: 10px;
+        }
+
+        .btn-sync {
+            background: var(--inverse-bg);
+            color: var(--inverse-ink);
+            border: 1px solid var(--inverse-bg);
+            padding: 13px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            height: 49px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-sync:hover {
+            opacity: 0.85;
+        }
+
+        .upload-box {
+            margin-top: 24px;
+            padding: 28px;
+            background: var(--surface-alt);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .upload-box:hover {
+            border-color: var(--border-strong);
+        }
+
+        .btn-subtle {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            padding: 10px 22px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--ink);
+            font-size: 12px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .btn-subtle:hover {
+            background: var(--inverse-bg);
+            color: var(--inverse-ink);
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 2.5fr 0.7fr 1fr 1fr 46px;
+            gap: 14px;
+            margin-bottom: 14px;
+            align-items: flex-end;
+            background: var(--surface);
+            padding: 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .btn-remove {
+            background: var(--surface-alt);
+            color: var(--ink);
+            border: 1px solid var(--border);
+            height: 47px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-remove:hover {
+            background: var(--inverse-bg);
+            color: var(--inverse-ink);
+            border-color: var(--inverse-bg);
+        }
+
+        .btn-add-row {
+            width: 100%;
+            border: 1px dashed var(--border);
+            padding: 16px;
+            margin-top: 10px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            background: var(--surface-alt);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-add-row:hover {
+            border-color: var(--border-strong);
+            color: var(--ink);
+            background: var(--surface);
+        }
+
+        .gst-toggle-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 24px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-top: 28px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border);
+            transition: 0.25s;
+            border-radius: 999px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--surface);
+            transition: 0.25s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: var(--inverse-bg);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+            background-color: var(--inverse-ink);
+        }
+
+        .breakdown-card {
+            background: #000000;
+            color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 36px 40px;
+            margin: 32px 0;
+            border: 1px solid #262626;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 14px;
+            color: #A3A3A3;
+            font-weight: 500;
+        }
+
+        .breakdown-row span:last-child {
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .total-row {
+            border-top: 1px solid #262626;
+            margin-top: 22px;
+            padding-top: 22px;
+            margin-bottom: 0;
+            font-weight: 700;
+            font-size: 32px;
+            color: #FFFFFF;
+            letter-spacing: -0.5px;
+            align-items: center;
+        }
+
+        .total-row span:first-child {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #A3A3A3;
+            font-weight: 700;
+        }
+
+        .quick-pay-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 36px 40px;
+            border-radius: var(--radius-lg);
+            margin: 32px 0;
+            position: relative;
+        }
+
+        .quick-pay-label {
+            position: absolute;
+            top: -12px;
+            left: 36px;
+            background: var(--inverse-bg);
+            color: var(--inverse-ink);
+            padding: 4px 14px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        #quickPayAmount {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--ink);
+            border: none;
+            border-bottom: 2px solid var(--border);
+            height: 72px;
+            margin-bottom: 28px;
+            border-radius: 0;
+            background: transparent;
+            padding: 0;
+        }
+
+        #quickPayAmount:focus {
+            border-bottom-color: var(--border-strong);
+        }
+
+        .btn-action {
+            padding: 15px 22px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-main {
+            background: var(--inverse-bg);
+            color: var(--inverse-ink);
+            border-color: var(--inverse-bg);
+            width: 100%;
+        }
+
+        .btn-main:hover {
+            opacity: 0.86;
+        }
+
+        .btn-outline-bw {
+            background: var(--surface);
+            color: var(--ink);
+            border: 1px solid var(--border-strong);
+        }
+
+        .btn-outline-bw:hover {
+            background: var(--inverse-bg);
+            color: var(--inverse-ink);
+        }
+
+        /* --- MONOCHROME EDITORIAL INVOICE & RECEIPT STYLING --- */
+        .invoice-outer {
+            margin-top: 52px;
+            display: none;
+        }
+
+        .invoice-card {
+            width: 800px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            color: #000000;
+            position: relative;
+            border: 1px solid #000000;
+            overflow: hidden;
+            padding-bottom: 52px;
+            border-radius: 0px;
+        }
+
+        .inv-header-dark {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 44px 56px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inv-brand-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .inv-badge {
+            padding: 5px 14px;
+            border-radius: 2px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            letter-spacing: 1.5px;
+        }
+
+        .badge-paid {
+            background: #FFFFFF;
+            color: #000000;
+            border: 1px solid #FFFFFF;
+        }
+
+        .badge-due {
+            background: #000000;
+            color: #FFFFFF;
+            border: 1px solid #FFFFFF;
+        }
+
+        .inv-table {
+            width: calc(100% - 112px);
+            margin: 36px 56px;
+            border-collapse: collapse;
+        }
+
+        .inv-table th {
+            text-align: left;
+            padding: 14px 0;
+            font-size: 10px;
+            color: #737373;
+            text-transform: uppercase;
+            border-bottom: 2px solid #000000;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .inv-table td {
+            padding: 18px 0;
+            border-bottom: 1px solid #E5E5E5;
+            font-size: 13px;
+            font-weight: 500;
+            color: #171717;
+        }
+
+        .inv-footer-area {
+            padding: 32px 56px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 1px solid #E5E5E5;
+            margin-top: 24px;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000000;
+            color: #FFFFFF;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            display: none;
+            z-index: 10000;
+            border: 1px solid #333333;
+            box-shadow: var(--shadow-lg);
+        }
+
+        #tutorialOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .tut-card {
+            background: #FFFFFF;
+            color: #000000;
+            width: 100%;
+            max-width: 460px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #262626;
+        }
+
+        .tut-header {
+            background: #000000;
+            padding: 36px 32px 28px;
+            text-align: center;
+        }
+
+        .tut-body {
+            padding: 32px 36px 36px;
+        }
 
         /* Shortcuts Bar */
         .shortcuts-bar {
-            display: flex; gap: 24px; justify-content: center; padding: 16px;
-            color: var(--text-soft); font-size: 12px; font-weight: 600;
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            padding: 12px;
+            color: var(--ink-muted);
+            font-size: 11px;
+            font-weight: 500;
         }
-        .shortcut-item { display: flex; align-items: center; gap: 8px; }
-        .shortcut-key { background: var(--card); border: 1px solid var(--border); padding: 4px 8px; border-radius: 6px; color: var(--text); box-shadow: var(--shadow-sm); }
+
+        .shortcut-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .shortcut-key {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: var(--ink);
+            font-weight: 700;
+        }
 
         @media (max-width: 768px) {
-            body { padding: 16px; }
-            .app-container { padding: 24px; border-radius: var(--radius-md); }
-            .grid { grid-template-columns: 1fr; gap: 16px; }
+            body { padding: 12px; }
+            .brand-topbar { padding: 24px; flex-direction: column; align-items: flex-start; gap: 20px; }
+            .brand-identity img { height: 60px; }
+            .app-body { padding: 24px; }
+            .grid { grid-template-columns: 1fr; gap: 14px; }
             .grid[style*="grid-template-columns: 1fr 1fr 1fr 1.5fr;"] { grid-template-columns: 1fr !important; }
+            .grid[style*="grid-template-columns: 1.5fr 1fr;"] { grid-template-columns: 1fr !important; }
             .item-row { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
-            .invoice-card { width: 100%; border-radius: 0; }
-            .inv-header { padding: 32px 24px; flex-direction: column; gap: 24px; }
+            .invoice-card { width: 100%; }
+            .inv-header-dark { padding: 28px 24px; flex-direction: column; align-items: flex-start; gap: 20px; }
             .inv-table { width: calc(100% - 48px); margin: 24px; }
-            .inv-footer-area { padding: 32px 24px 0; flex-direction: column; gap: 32px; text-align: left; align-items: flex-start; }
+            .inv-footer-area { padding: 24px 24px 0; flex-direction: column; gap: 20px; text-align: left; align-items: flex-start; }
             .breakdown-card { padding: 24px; }
-            .quick-pay-section { padding: 32px 24px; }
+            .quick-pay-section { padding: 28px 20px; }
             .shortcuts-bar { display: none; }
         }
     </style>
@@ -194,171 +750,168 @@
 <body data-theme="light">
 
 <div id="toast"></div>
+<div id="autoSaveBadge" class="auto-save-badge">Draft Saved</div>
 
-<!-- Tutorial -->
+<!-- Onboarding Modal -->
 <div id="tutorialOverlay">
     <div class="tut-card">
-        <div style="margin-bottom: 32px; text-align: center;">
-            <div style="width: 72px; height: 72px; background: var(--brand-soft); color: var(--brand); border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 24px;">💎</div>
-            <h2 style="margin:0; font-weight: 800; font-size: 26px; letter-spacing: -0.5px; color: var(--text);">Algum Premium v3</h2>
-            <p style="font-size: 12px; color: var(--text-soft); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 8px;">Next-Gen Billing Solution</p>
+        <div class="tut-header">
+            <img src="https://i.ibb.co/hxgB8cJf/20261205-145139.png" alt="BrandFly" border="0" style="height: 64px; margin: 0 auto 14px; display: block; object-fit: contain;">
+            <p style="font-size: 11px; color: #A3A3A3; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin: 0;">Make Your Brand Fly</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 40px;">
-            <div style="display: flex; gap: 16px; align-items: flex-start;">
-                <span style="background: var(--text); color: var(--card); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 800; margin-top: 2px;">1</span>
-                <p style="margin:0; font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.5;"><b>Cloud Sync:</b> Fetch existing client data instantly.</p>
+        <div class="tut-body">
+            <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px;">
+                <div style="display: flex; gap: 14px; align-items: flex-start;">
+                    <span style="background: #000000; color: #FFFFFF; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 2px;">1</span>
+                    <p style="margin:0; font-size: 13px; font-weight: 500; color: #262626; line-height: 1.5;"><strong style="font-weight: 700; color: #000000;">Client Sync:</strong> Fetch existing client profiles and balances directly.</p>
+                </div>
+                <div style="display: flex; gap: 14px; align-items: flex-start;">
+                    <span style="background: #000000; color: #FFFFFF; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 2px;">2</span>
+                    <p style="margin:0; font-size: 13px; font-weight: 500; color: #262626; line-height: 1.5;"><strong style="font-weight: 700; color: #000000;">Rate Catalog:</strong> Select services with automated pricing and GST calculation.</p>
+                </div>
+                <div style="display: flex; gap: 14px; align-items: flex-start;">
+                    <span style="background: #000000; color: #FFFFFF; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 2px;">3</span>
+                    <p style="margin:0; font-size: 13px; font-weight: 500; color: #262626; line-height: 1.5;"><strong style="font-weight: 700; color: #000000;">Instant Dispatch:</strong> Export invoices, receipts, and WhatsApp summaries.</p>
+                </div>
             </div>
-            <div style="display: flex; gap: 16px; align-items: flex-start;">
-                <span style="background: var(--text); color: var(--card); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 800; margin-top: 2px;">2</span>
-                <p style="margin:0; font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.5;"><b>Dynamic Rates:</b> Services auto-fill from master list.</p>
-            </div>
-            <div style="display: flex; gap: 16px; align-items: flex-start;">
-                <span style="background: var(--text); color: var(--card); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 800; margin-top: 2px;">3</span>
-                <p style="margin:0; font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.5;"><b>WhatsApp Pro:</b> Send branded invoices directly.</p>
-            </div>
+            <button class="btn-action" style="background: #000000; color: #FFFFFF; width: 100%;" onclick="closeTutorial()">Enter Workspace</button>
         </div>
-        <button class="btn-action btn-main" onclick="closeTutorial()">Experience Premium</button>
     </div>
 </div>
 
 <div class="app-container">
-    <div id="autoSaveBadge" class="auto-save-badge">Draft Saved</div>
 
-    <div class="header">
-        <div>
-            <!-- Included specific logo image here as requested without the previous Algum text -->
-            <img src="https://i.ibb.co/933TXyCF/20260618-221353.png" alt="Algum Creations" border="0" style="height: 120px; margin-bottom: 8px;">
-            <p>Design • Strategy • Growth</p>
+    <!-- Black Header for High-Contrast White Logo -->
+    <div class="brand-topbar">
+        <div class="brand-identity">
+            <img src="https://i.ibb.co/hxgB8cJf/20261205-145139.png" alt="BrandFly" border="0">
+            <p class="brand-tagline">Make Your Brand Fly</p>
         </div>
         <div class="header-btns">
-            <button class="reset-btn" onclick="clearForm()" title="Clear Form (Alt+C)">🗑️</button>
-            <button class="theme-btn" onclick="toggleTheme()" title="Toggle Theme">🌓</button>
+            <button class="icon-btn" onclick="clearForm()" title="Clear Form (Alt+C)">Reset</button>
+            <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">Theme</button>
         </div>
     </div>
 
-    <!-- Step 1: Customer Profile -->
-    <span class="section-label">1. Customer Workspace</span>
-    <div class="grid">
-        <div class="input-group">
-            <label>Customer Mobile</label>
-            <div class="mobile-input-wrapper" id="mobileWrapper">
-                <span class="mobile-prefix">+91</span>
-                <input type="tel" id="mobile" placeholder="XXXXXXXXXX" maxlength="10" oninput="validateMobile()">
+    <div class="app-body">
+        <!-- Step 1: Customer Profile -->
+        <span class="section-label">01 / Client Profile</span>
+        <div class="grid">
+            <div class="input-group">
+                <label>Client Mobile</label>
+                <div class="mobile-input-wrapper" id="mobileWrapper">
+                    <span class="mobile-prefix">+91</span>
+                    <input type="tel" id="mobile" placeholder="XXXXXXXXXX" maxlength="10" oninput="validateMobile()">
+                </div>
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+                <button class="btn-sync" onclick="fetchClient()" id="fetchBtn">Sync Client Data</button>
             </div>
         </div>
-        <div style="display: flex; align-items: flex-end;">
-            <button class="btn-sync" onclick="fetchClient()" id="fetchBtn">⚡ Sync Client Data</button>
+        <div id="clientDetails"></div>
+
+        <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
+            <div class="input-group">
+                <label>Client / Brand Name</label>
+                <input type="text" id="customer" placeholder="Enter client or brand name" oninput="saveDraft()">
+            </div>
+            <div class="input-group">
+                <label>Billing Date</label>
+                <input type="date" id="billDate" onchange="saveDraft()">
+            </div>
         </div>
-    </div>
-    <div id="clientDetails"></div>
 
-    <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
-        <div class="input-group">
-            <label>Customer Full Name</label>
-            <input type="text" id="customer" placeholder="John Doe" oninput="saveDraft()">
+        <div class="upload-box">
+            <label style="color: var(--ink); font-size: 11px; margin-bottom: 14px; display: block; font-weight: 700; letter-spacing: 1.5px;">ATTACH REFERENCE DESIGNS</label>
+            <input type="file" id="mediaPicker" multiple accept="image/*" style="display:none;" onchange="handleFileSelect()">
+            <button class="btn-subtle" onclick="document.getElementById('mediaPicker').click()">Choose Files</button>
+            <div id="fileListPreview" style="font-size: 12px; margin-top: 14px; color: var(--ink-muted); font-weight: 500;">No designs attached</div>
         </div>
-        <div class="input-group">
-            <label>Billing Date</label>
-            <input type="date" id="billDate" onchange="saveDraft()">
+
+        <!-- Step 2: Service Selection -->
+        <span class="section-label">02 / Scope &amp; Services</span>
+        <div class="item-list">
+            <div id="itemsContainer"></div>
+            <button class="btn-add-row" onclick="addItemRow()">+ Add Service Row</button>
         </div>
-    </div>
 
-    <div style="margin-top: 32px; padding: 32px; background: var(--bg); border: 1px dashed var(--border); border-radius: var(--radius-md); text-align: center; transition: all 0.2s ease;">
-        <label style="color: var(--text); font-size: 11px; margin-bottom: 16px; display: block; font-weight: 800; letter-spacing: 1px;">ATTACH REFERENCE DESIGNS</label>
-        <input type="file" id="mediaPicker" multiple accept="image/*" style="display:none;" onchange="handleFileSelect()">
-        <button onclick="document.getElementById('mediaPicker').click()" style="background:var(--card); border:1px solid var(--border); padding:12px 24px; border-radius:var(--radius-sm); font-weight:700; cursor:pointer; color:var(--text); box-shadow: var(--shadow-sm); font-size: 13px;">Choose Files</button>
-        <div id="fileListPreview" style="font-size: 13px; margin-top: 16px; color: var(--text-soft); font-weight: 500;">No designs attached</div>
-    </div>
-
-    <!-- Step 2: Service Selection -->
-    <span class="section-label">2. Service Selection</span>
-    <div class="item-list">
-        <div id="itemsContainer"></div>
-        <button class="btn-outline" style="width: 100%; border: 1px dashed var(--border); padding: 20px; margin-top: 16px; border-radius: var(--radius-md); cursor: pointer; font-weight: 700; color: var(--text-soft); background: var(--bg); font-size: 14px; transition: all 0.2s ease;" onmouseover="this.style.borderColor='var(--text)'; this.style.color='var(--text)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text-soft)';" onclick="addItemRow()">+ Add Service Row</button>
-    </div>
-
-    <div class="gst-toggle-card">
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <div style="width: 48px; height: 48px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px;">⚖️</div>
+        <div class="gst-toggle-card">
             <div>
-                <span style="font-size: 15px; font-weight: 800; display: block; color: var(--text);">OFFICIAL GST (18%)</span>
-                <span style="font-size: 12px; color: var(--text-soft); font-weight: 500; margin-top: 4px; display: block;">Generate compliant tax invoice</span>
+                <span style="font-size: 14px; font-weight: 700; display: block; color: var(--ink); letter-spacing: 0.5px;">OFFICIAL GST (18%)</span>
+                <span style="font-size: 12px; color: var(--ink-muted); font-weight: 500; margin-top: 2px; display: block;">Apply 18% tax to this invoice</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="gstEnabled" onchange="updateCalculations()">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="breakdown-card">
+            <div class="breakdown-row"><span>Subtotal</span><span id="txtSubtotal">₹0.00</span></div>
+            <div class="breakdown-row"><span>Applied Tax (GST)</span><span id="txtTax">₹0.00</span></div>
+            <div class="breakdown-row"><span>Global Agency Discount</span><span id="txtDiscount">-₹0.00</span></div>
+            <div class="breakdown-row"><span>Round Off</span><span id="txtRound">₹0.00</span></div>
+            <div class="total-row breakdown-row">
+                <span>Net Payable</span>
+                <span id="txtGrandTotal">₹0.00</span>
             </div>
         </div>
-        <label class="switch">
-            <input type="checkbox" id="gstEnabled" onchange="updateCalculations()">
-            <span class="slider"></span>
-        </label>
-    </div>
 
-    <div class="breakdown-card">
-        <div class="breakdown-row"><span>Cart Subtotal:</span><span id="txtSubtotal">₹0.00</span></div>
-        <div class="breakdown-row"><span>Applied Tax (GST):</span><span id="txtTax">₹0.00</span></div>
-        <div class="breakdown-row"><span>Global Agency Discount:</span><span id="txtDiscount">-₹0.00</span></div>
-        <div class="breakdown-row" style="opacity: 0.5;"><span>Adjustment:</span><span id="txtRound">₹0.00</span></div>
-        <div class="total-row breakdown-row">
-            <span>NET PAYABLE</span>
-            <span id="txtGrandTotal">₹0.00</span>
+        <div class="quick-pay-section">
+            <div class="quick-pay-label">Payment Portal</div>
+            <input type="number" id="quickPayAmount" placeholder="0.00" oninput="updateCalculations()">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <button class="btn-action btn-outline-bw" onclick="generateQuickQR('part')">QR: Part Payment</button>
+                <button class="btn-action btn-main" style="margin:0;" onclick="generateQuickQR('full')">QR: Full Payment</button>
+            </div>
+            <div id="quickQRContainer" style="text-align: center; margin-top: 32px;"></div>
         </div>
-    </div>
 
-    <div class="quick-pay-section">
-        <div class="quick-pay-label">Smart Payment Portal</div>
-        <input type="number" id="quickPayAmount" placeholder="0.00" oninput="updateCalculations()">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-            <button class="btn-action" style="background: var(--bg); color: var(--text); border: 1px solid var(--border);" onclick="generateQuickQR('part')">QR: Part Payment</button>
-            <button class="btn-action btn-main" style="margin:0;" onclick="generateQuickQR('full')">QR: Full Payment</button>
+        <!-- Step 3: Authorization -->
+        <span class="section-label">03 / Payment Authorization</span>
+        <div class="grid" style="grid-template-columns: 1fr 1fr 1fr 1.5fr;">
+            <div class="input-group">
+                <label>Global Discount (₹)</label>
+                <input type="number" id="discount" value="0" oninput="updateCalculations()">
+            </div>
+            <div class="input-group">
+                <label>Advance Reqd (₹)</label>
+                <input type="number" id="advAmount" value="0" oninput="saveDraft()">
+            </div>
+            <div class="input-group">
+                <label>Amount Received</label>
+                <input type="number" id="paidAmount" value="0" oninput="updateCalculations()">
+            </div>
+            <div class="input-group">
+                <label>Payment Channel</label>
+                <select id="paymentMode" onchange="saveDraft()">
+                    <option value="Online UPI">Online UPI (PhonePe/GPay)</option>
+                    <option value="Cash">Physical Cash</option>
+                    <option value="Bank Transfer">Direct IMPS/NEFT</option>
+                </select>
+            </div>
         </div>
-        <div id="quickQRContainer" style="text-align: center; margin-top: 40px;"></div>
-    </div>
 
-    <!-- Step 3: Authorization -->
-    <span class="section-label">3. Payment Authorization</span>
-    <!-- UPDATE: Added Advance Field seamlessly without breaking layout on desktop/mobile -->
-    <div class="grid" style="grid-template-columns: 1fr 1fr 1fr 1.5fr;">
-        <div class="input-group">
-            <label>Global Discount (₹)</label>
-            <input type="number" id="discount" value="0" oninput="updateCalculations()">
+        <div class="input-group" style="margin-top: 16px;">
+            <label>Invoice Notes / Terms (Optional)</label>
+            <input type="text" id="customNotes" placeholder="e.g. Expected delivery in 3-5 business days..." oninput="saveDraft()">
         </div>
-        <div class="input-group">
-            <label>Advance Reqd (₹)</label>
-            <input type="number" id="advAmount" value="0" oninput="saveDraft()">
-        </div>
-        <div class="input-group">
-            <label>Amount Received</label>
-            <input type="number" id="paidAmount" value="0" oninput="updateCalculations()">
-        </div>
-        <div class="input-group">
-            <label>Payment Channel</label>
-            <select id="paymentMode" onchange="saveDraft()">
-                <option value="Online UPI">Online UPI (PhonePe/GPay)</option>
-                <option value="Cash">Physical Cash</option>
-                <option value="Bank Transfer">Direct IMPS/NEFT</option>
-            </select>
-        </div>
-    </div>
-    
-    <!-- Pro Feature - Custom Invoice Notes -->
-    <div class="input-group" style="margin-top: 16px;">
-        <label>Invoice Notes / Terms (Optional)</label>
-        <input type="text" id="customNotes" placeholder="e.g. Expected delivery in 3-5 business days..." oninput="saveDraft()">
-    </div>
 
-    <button class="btn-action btn-main" onclick="generateInvoice()" style="height: 64px; font-size: 16px; margin-top: 48px; letter-spacing: 0.5px;">Review & Generate Invoice</button>
+        <button class="btn-action btn-main" onclick="generateInvoice()" style="height: 58px; font-size: 14px; margin-top: 40px; letter-spacing: 1.2px;">Review &amp; Generate Invoice</button>
 
-    <!-- Updated with dedicated column structure that behaves excellently on all viewport sizes -->
-    <div id="afterButtons" style="display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 32px;">
-        <button class="btn-action" style="background: #128C7E; color: white;" onclick="shareWhatsApp()">🚀 Send to WhatsApp</button>
-        <button class="btn-action" style="background: var(--text); color: var(--card);" onclick="downloadInvoice()">💾 Save Invoice</button>
-        <button class="btn-action" style="background: var(--bg); color: var(--text); border: 1px solid var(--border);" onclick="downloadReceipt()">🧾 Save Receipt</button>
+        <div id="afterButtons" style="display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 24px;">
+            <button class="btn-action btn-main" onclick="shareWhatsApp()">Send to WhatsApp</button>
+            <button class="btn-action btn-outline-bw" onclick="downloadInvoice()">Save Invoice</button>
+            <button class="btn-action btn-outline-bw" onclick="downloadReceipt()">Save Receipt</button>
+        </div>
+
+        <div id="invoiceArea" class="invoice-outer"></div>
+        <div id="receiptArea" class="invoice-outer" style="margin-top: 40px;"></div>
+        <datalist id="itemsData"></datalist>
     </div>
-
-    <div id="invoiceArea" class="invoice-outer"></div>
-    <div id="receiptArea" class="invoice-outer" style="margin-top: 40px;"></div>
-    <datalist id="itemsData"></datalist>
 </div>
 
-<!-- Shortcuts legend for power users -->
+<!-- Keyboard Shortcuts Legend -->
 <div class="shortcuts-bar">
     <div class="shortcut-item"><span class="shortcut-key">Alt + N</span> New Service Row</div>
     <div class="shortcut-item"><span class="shortcut-key">Alt + G</span> Generate Invoice</div>
@@ -368,6 +921,7 @@
 <script>
     const UPI_ID = "tinu01jmp@oksbi";
     const SHEET_API = "https://script.google.com/macros/s/AKfycbz7L7LsHuTui703d62Yt4PO4Wtw69a4ALM-eVJqJmalwYcygLgq6EPPS8kuwRQNh28dcQ/exec";
+    const BRAND_LOGO = "https://i.ibb.co/hxgB8cJf/20261205-145139.png";
 
     const inventory = [
         {name:"Classic Poster Design", price:499, gst:18},
@@ -393,7 +947,7 @@
 
     let autoSaveTimeout;
 
-    // Pro Keyboard Shortcuts
+    // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
         if(e.altKey) {
             const key = e.key.toLowerCase();
@@ -403,7 +957,6 @@
         }
     });
 
-    // Smart Validation
     function validateMobile() {
         const val = document.getElementById('mobile').value;
         const wrap = document.getElementById('mobileWrapper');
@@ -420,33 +973,35 @@
 
     function closeTutorial() {
         document.getElementById('tutorialOverlay').style.display = 'none';
-        localStorage.setItem('algum_tut_seen_v3', 'true');
+        localStorage.setItem('brandfly_tut_seen', 'true');
     }
 
     function showToast(m) {
         const t = document.getElementById('toast');
-        t.innerText = m; t.style.display = 'block';
+        t.innerText = m;
+        t.style.display = 'block';
         setTimeout(() => t.style.display = 'none', 3000);
     }
 
-    // Toggle theme with safety guard
     function toggleTheme() {
         const b = document.body;
         const next = b.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         b.setAttribute('data-theme', next);
-        localStorage.setItem('algum_theme', next);
+        localStorage.setItem('brandfly_theme', next);
     }
 
     function clearForm() {
-        if(confirm("This will clear all current data. Proceed?")) { 
-            localStorage.removeItem('algum_bill_draft_v3');
-            location.reload(); 
+        if(confirm("This will clear all current data. Proceed?")) {
+            localStorage.removeItem('brandfly_bill_draft');
+            location.reload();
         }
     }
 
     function init() {
-        if(localStorage.getItem('algum_tut_seen_v3') === 'true') document.getElementById('tutorialOverlay').style.display = 'none';
-        document.body.setAttribute('data-theme', localStorage.getItem('algum_theme') || 'light');
+        if(localStorage.getItem('brandfly_tut_seen') === 'true') {
+            document.getElementById('tutorialOverlay').style.display = 'none';
+        }
+        document.body.setAttribute('data-theme', localStorage.getItem('brandfly_theme') || 'light');
         document.getElementById('billDate').valueAsDate = new Date();
         const dl = document.getElementById('itemsData');
         inventory.forEach(item => {
@@ -457,7 +1012,6 @@
         if(!loadDraft()) addItemRow();
     }
 
-    // Updated to include Discount (data.discount)
     function addItemRow(data = {name: "", qty: 1, rate: 0, discount: 0}) {
         const container = document.getElementById('itemsContainer');
         const row = document.createElement('div');
@@ -490,11 +1044,11 @@
             const n = row.querySelector('.row-name').value;
             const q = parseFloat(row.querySelector('.row-qty').value) || 0;
             const r = parseFloat(row.querySelector('.row-rate').value) || 0;
-            const d = parseFloat(row.querySelector('.row-disc').value) || 0; 
-            
+            const d = parseFloat(row.querySelector('.row-disc').value) || 0;
+
             let lineAmt = (q * r) - d;
-            if (lineAmt < 0) lineAmt = 0; 
-            
+            if (lineAmt < 0) lineAmt = 0;
+
             subtotal += lineAmt;
             if(applyGst) {
                 const item = inventory.find(i => i.name === n);
@@ -502,7 +1056,7 @@
             }
         });
 
-        const disc = parseFloat(document.getElementById('discount').value) || 0; 
+        const disc = parseFloat(document.getElementById('discount').value) || 0;
         const rawNet = subtotal + totalTax - disc;
         const finalNet = Math.max(0, Math.round(rawNet));
         const roundOff = (finalNet - rawNet).toFixed(2);
@@ -521,13 +1075,12 @@
         const calc = updateCalculations();
         let amt = type === 'full' ? calc.finalNet : (parseFloat(document.getElementById('quickPayAmount').value) || 0);
         if(amt <= 0) return showToast("Please specify amount");
-        const upi = `upi://pay?pa=${UPI_ID}&pn=AlgumCreations&am=${amt.toFixed(2)}&cu=INR`;
+        const upi = `upi://pay?pa=${UPI_ID}&pn=BrandFly&am=${amt.toFixed(2)}&cu=INR`;
         const cont = document.getElementById('quickQRContainer');
-        cont.innerHTML = `<div style="font-weight:700; margin-bottom:20px; font-size:12px; color: var(--text-soft); letter-spacing: 1px; text-transform: uppercase;">SCAN TO PAY ₹${amt.toLocaleString()}</div><div id="qQR" style="display:inline-block; padding:16px; background:white; border-radius:16px; border: 1px solid var(--border); box-shadow: var(--shadow-sm);"></div>`;
-        
-        const qrc = new QRCode(document.getElementById('qQR'), { text: upi, width: 160, height: 160 });
-        
-        // Convert to static image after generation for preview reliability
+        cont.innerHTML = `<div style="font-weight:700; margin-bottom:16px; font-size:11px; color: var(--ink-muted); letter-spacing: 1.5px; text-transform: uppercase;">SCAN TO PAY ₹${amt.toLocaleString()}</div><div id="qQR" style="display:inline-block; padding:16px; background:#FFFFFF; border-radius:8px; border: 1px solid var(--border);"></div>`;
+
+        new QRCode(document.getElementById('qQR'), { text: upi, width: 160, height: 160, colorDark: "#000000", colorLight: "#FFFFFF" });
+
         setTimeout(() => {
             const canv = document.querySelector('#qQR canvas');
             if(canv) {
@@ -550,13 +1103,13 @@
             const data = await res.json();
             if(data.found) {
                 document.getElementById('customer').value = data.name;
-                document.getElementById('clientDetails').innerHTML = `<div style="background:var(--success-soft); border:1px solid rgba(5, 150, 105, 0.2); color:var(--success); padding:16px 20px; border-radius:var(--radius-sm); margin-bottom:24px; font-weight:600; font-size:14px; display:flex; justify-content:space-between; align-items:center;"><span>Client: ${data.name}</span><span style="background:var(--success); color:white; padding:4px 12px; border-radius:6px; font-size:12px; font-weight:800;">Due: ₹${data.totalDue}</span></div>`;
+                document.getElementById('clientDetails').innerHTML = `<div style="background:var(--surface-alt); border:1px solid var(--border-strong); color:var(--ink); padding:14px 18px; border-radius:var(--radius-sm); margin-bottom:20px; font-weight:500; font-size:13px; display:flex; justify-content:space-between; align-items:center;"><span>Client: <strong style="font-weight:700;">${data.name}</strong></span><span style="background:var(--inverse-bg); color:var(--inverse-ink); padding:4px 12px; border-radius:4px; font-size:11px; font-weight:700; letter-spacing:0.5px;">DUE: ₹${data.totalDue}</span></div>`;
                 showToast("Client profile synced!");
                 saveDraft();
             } else {
                 showToast("New Customer");
             }
-        } catch(e) {} finally { btn.innerText = "⚡ Sync Client Data"; }
+        } catch(e) {} finally { btn.innerText = "Sync Client Data"; }
     }
 
     async function generateInvoice() {
@@ -565,18 +1118,23 @@
         const advReq = parseFloat(document.getElementById('advAmount').value) || 0;
         const balance = Math.max(0, calc.finalNet - paid);
         const status = balance <= 0 ? "PAID" : "DUE";
-        
+
         const now = new Date();
         const dateStr = now.getFullYear().toString() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
-        const randNum = Math.floor(Math.random() * 90 + 10); 
-        const invNo = "AC-" + dateStr + "-" + randNum;
+        const randNum = Math.floor(Math.random() * 90 + 10);
+        const invNo = "B-" + dateStr + "-" + randNum;
         const recNo = "REC-" + dateStr + "-" + randNum;
 
         const customer = document.getElementById('customer').value || "Valued Client";
         const mobile = document.getElementById('mobile').value;
-        
+
+        const billDateInput = document.getElementById('billDate').value;
+        const displayDate = billDateInput
+            ? new Date(billDateInput + "T00:00:00").toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'})
+            : new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
+
         const notesVal = document.getElementById('customNotes').value.trim();
-        const notesHTML = notesVal ? `<div style="padding: 0 60px 10px; font-size:12px; color:#71717A; line-height: 1.5;"><b>Note:</b> ${notesVal}</div>` : '';
+        const notesHTML = notesVal ? `<div style="padding: 0 56px 10px; font-size:12px; color:#525252; line-height: 1.6; font-weight:500;"><strong style="font-weight:700; color:#000000;">Note:</strong> ${notesVal}</div>` : '';
 
         let itemsHtml = "";
         document.querySelectorAll('.item-row').forEach(row => {
@@ -586,73 +1144,72 @@
             const d = parseFloat(row.querySelector('.row-disc').value) || 0;
             let lineTotal = (q * r) - d;
             if (lineTotal < 0) lineTotal = 0;
-            
+
             if(n) {
                 itemsHtml += `<tr>
-                    <td style="padding-left:0; color:#09090B; font-weight:600;">${n}</td>
-                    <td style="text-align:center;">${q}</td>
-                    <td style="text-align:center;">₹${parseFloat(r).toLocaleString()}</td>
-                    <td style="text-align:center; color:#A1A1AA; font-weight:500;">${d > 0 ? '-₹' + d.toLocaleString() : '-'}</td>
-                    <td style="text-align:right; font-weight:700; color:#09090B;">₹${lineTotal.toLocaleString()}</td>
+                    <td style="padding-left:0; color:#000000; font-weight:700;">${n}</td>
+                    <td style="text-align:center; font-weight:500;">${q}</td>
+                    <td style="text-align:center; font-weight:500;">₹${parseFloat(r).toLocaleString()}</td>
+                    <td style="text-align:center; color:#737373; font-weight:500;">${d > 0 ? '-₹' + d.toLocaleString() : '-'}</td>
+                    <td style="text-align:right; font-weight:700; color:#000000;">₹${lineTotal.toLocaleString()}</td>
                 </tr>`;
             }
         });
 
-        // Advanced QR Code Display Logic for Invoice
+        // QR Code Display Logic for Invoice
         let qrSectionHtml = '';
         if (balance <= 0) {
-            qrSectionHtml = `<div style="background:#ECFDF5; color:#059669; padding:20px; border-radius:12px; text-align:center; border:1px solid rgba(5,150,105,0.1);">
-                                <div style="font-size:20px; margin-bottom:8px;">✓</div>
-                                <div style="font-weight:800; font-size:12px; letter-spacing:1px;">ACCOUNT SETTLED</div>
-                               </div>`;
+            qrSectionHtml = `<div style="background:#000000; color:#FFFFFF; padding:22px; border-radius:4px; text-align:center;">
+                                <div style="font-size:18px; margin-bottom:6px; font-weight:700;">✓</div>
+                                <div style="font-weight:700; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;">ACCOUNT SETTLED</div>
+                             </div>`;
         } else if (advReq > 0 && paid === 0) {
-            // User needs advance AND hasn't paid yet: Dual QR Layout
             let remBalance = calc.finalNet - advReq;
             qrSectionHtml = `
-                <div style="display:flex; gap:16px; align-items:flex-end;">
+                <div style="display:flex; gap:18px; align-items:flex-end;">
                     <div style="text-align:center;">
-                        <div id="advQR" style="background:#FFFFFF; padding:10px; border-radius:12px; border:1px solid #E4E4E7; display:inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.02);"></div>
-                        <p style="font-size:9px; font-weight:800; color:#EAAA00; margin-top:8px; text-transform:uppercase; letter-spacing:1px; margin-bottom:0;">Advance QR<br><span style="font-size:13px; color:#09090B;">₹${advReq.toLocaleString()}</span></p>
+                        <div id="advQR" style="background:#FFFFFF; padding:10px; border:1px solid #000000; display:inline-block;"></div>
+                        <p style="font-size:9px; font-weight:700; color:#525252; margin-top:8px; text-transform:uppercase; letter-spacing:1px; margin-bottom:0;">Advance QR<br><span style="font-size:13px; color:#000000; font-weight:700;">₹${advReq.toLocaleString()}</span></p>
                     </div>
                     <div style="text-align:center;">
-                        <div id="balQR" style="background:#FFFFFF; padding:10px; border-radius:12px; border:1px solid #E4E4E7; display:inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.02);"></div>
-                        <p style="font-size:9px; font-weight:800; color:#71717A; margin-top:8px; text-transform:uppercase; letter-spacing:1px; margin-bottom:0;">Balance QR<br><span style="font-size:13px; color:#09090B;">₹${remBalance.toLocaleString()}</span></p>
+                        <div id="balQR" style="background:#FFFFFF; padding:10px; border:1px solid #000000; display:inline-block;"></div>
+                        <p style="font-size:9px; font-weight:700; color:#525252; margin-top:8px; text-transform:uppercase; letter-spacing:1px; margin-bottom:0;">Balance QR<br><span style="font-size:13px; color:#000000; font-weight:700;">₹${remBalance.toLocaleString()}</span></p>
                     </div>
                 </div>`;
         } else {
-            // Standard Single QR Layout
             qrSectionHtml = `
                 <div style="text-align:left;">
-                    <div id="finalQR" style="background:#FFFFFF; padding:12px; border-radius:12px; border:1px solid #E4E4E7; display:inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.02);"></div>
-                    <p style="font-size:10px; font-weight:700; color:#71717A; margin-top:12px; text-transform:uppercase; letter-spacing:1px;">Scan to Pay Balance</p>
+                    <div id="finalQR" style="background:#FFFFFF; padding:10px; border:1px solid #000000; display:inline-block;"></div>
+                    <p style="font-size:10px; font-weight:700; color:#525252; margin-top:10px; text-transform:uppercase; letter-spacing:1px;">Scan to Pay Balance</p>
                 </div>`;
         }
 
         const area = document.getElementById('invoiceArea');
         area.style.display = 'block';
         area.innerHTML = `
-            <div id="captureNode" class="invoice-card" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-                
-                <div class="inv-header">
+            <div id="captureNode" class="invoice-card" style="font-family: 'Poppins', sans-serif;">
+
+                <div class="inv-header-dark">
                     <div class="inv-brand-box">
-                        <img src="https://i.ibb.co/933TXyCF/20260618-221353.png" alt="Algum Creations Logo" border="0" style="height: 100px; object-fit: contain; margin-left: -10px;">
+                        <img src="${BRAND_LOGO}" alt="BrandFly" border="0" style="height: 68px; object-fit: contain; object-position: left center;">
+                        <p style="margin: 4px 0 0; font-size: 10px; font-weight: 700; color: #A3A3A3; letter-spacing: 2.5px; text-transform: uppercase;">Make Your Brand Fly</p>
                     </div>
                     <div style="text-align:right; display:flex; flex-direction:column; justify-content:center;">
-                        <p style="margin:0 0 4px; font-size:10px; font-weight:700; color:#A1A1AA; text-transform:uppercase; letter-spacing:2px;">Invoice Reference</p>
-                        <p style="margin:0 0 12px; font-size:22px; font-weight:800; color:#09090B; letter-spacing:-0.5px;">#${invNo}</p>
+                        <p style="margin:0 0 4px; font-size:10px; font-weight:700; color:#A3A3A3; text-transform:uppercase; letter-spacing:2px;">Invoice Reference</p>
+                        <p style="margin:0 0 12px; font-size:20px; font-weight:700; color:#FFFFFF; letter-spacing:0px;">#${invNo}</p>
                         <div><span class="inv-badge ${balance<=0?'badge-paid':'badge-due'}">${status} INVOICE</span></div>
                     </div>
                 </div>
 
-                <div style="padding: 40px 60px; display:flex; justify-content:space-between; border-bottom: 1px solid #F4F4F5;">
+                <div style="padding: 36px 56px; display:flex; justify-content:space-between; border-bottom: 1px solid #E5E5E5;">
                     <div>
-                        <p style="margin:0 0 6px; color:#A1A1AA; font-weight:700; text-transform:uppercase; font-size:10px; letter-spacing:1.5px;">Billed To</p>
-                        <p style="margin:0 0 4px; font-weight:700; font-size:18px; color:#09090B;">${customer}</p>
-                        <p style="margin:0; color:#71717A; font-weight:500; font-size:14px;">+91 ${mobile}</p>
+                        <p style="margin:0 0 6px; color:#737373; font-weight:700; text-transform:uppercase; font-size:10px; letter-spacing:1.5px;">Billed To</p>
+                        <p style="margin:0 0 4px; font-weight:700; font-size:18px; color:#000000;">${customer}</p>
+                        <p style="margin:0; color:#525252; font-weight:500; font-size:13px;">+91 ${mobile}</p>
                     </div>
                     <div style="text-align:right;">
-                        <p style="margin:0 0 6px; color:#A1A1AA; font-weight:700; text-transform:uppercase; font-size:10px; letter-spacing:1.5px;">Date of Issue</p>
-                        <p style="margin:0; font-weight:600; font-size:16px; color:#09090B;">${new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'})}</p>
+                        <p style="margin:0 0 6px; color:#737373; font-weight:700; text-transform:uppercase; font-size:10px; letter-spacing:1.5px;">Date of Issue</p>
+                        <p style="margin:0; font-weight:700; font-size:15px; color:#000000;">${displayDate}</p>
                     </div>
                 </div>
 
@@ -668,25 +1225,25 @@
                     </thead>
                     <tbody>${itemsHtml}</tbody>
                 </table>
-                
-                <div style="padding: 20px 60px 40px; display:flex; justify-content:space-between; align-items:flex-end;">
+
+                <div style="padding: 16px 56px 32px; display:flex; justify-content:space-between; align-items:flex-end;">
                     <div style="width:45%;">
                         ${qrSectionHtml}
                     </div>
                     <div style="width:50%;">
-                        <div style="background:#FAFAFA; padding:32px; border-radius:16px; border:1px solid #E4E4E7;">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:13px; color:#71717A; font-weight:500;">
-                                <span>Subtotal</span><span style="font-weight:600; color:#09090B;">₹${calc.subtotal.toLocaleString()}</span>
+                        <div style="background:#FAFAFA; padding:28px; border:1px solid #000000;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:13px; color:#525252; font-weight:500;">
+                                <span>Subtotal</span><span style="font-weight:700; color:#000000;">₹${calc.subtotal.toLocaleString()}</span>
                             </div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:13px; color:#71717A; font-weight:500;">
-                                <span>Tax (GST 18%)</span><span style="font-weight:600; color:#09090B;">₹${calc.totalTax.toLocaleString()}</span>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:13px; color:#525252; font-weight:500;">
+                                <span>Tax (GST 18%)</span><span style="font-weight:700; color:#000000;">₹${calc.totalTax.toLocaleString()}</span>
                             </div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-size:13px; color:#71717A; font-weight:500;">
-                                <span>Global Discount</span><span style="font-weight:600; color:#09090B;">-₹${calc.disc.toLocaleString()}</span>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:18px; font-size:13px; color:#525252; font-weight:500;">
+                                <span>Global Discount</span><span style="font-weight:700; color:#000000;">-₹${calc.disc.toLocaleString()}</span>
                             </div>
-                            <div style="border-top:1px solid #E4E4E7; padding-top:20px; display:flex; justify-content:space-between; align-items:center;">
-                                <span style="font-weight:800; font-size:11px; color:#71717A; text-transform:uppercase; letter-spacing: 1px;">Amount Due</span>
-                                <span style="font-weight:800; font-size:28px; color:#09090B; letter-spacing:-1px;">₹${calc.finalNet.toLocaleString()}</span>
+                            <div style="border-top:2px solid #000000; padding-top:18px; display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-weight:700; font-size:11px; color:#525252; text-transform:uppercase; letter-spacing: 1.5px;">Amount Due</span>
+                                <span style="font-weight:700; font-size:26px; color:#000000; letter-spacing:-0.5px;">₹${calc.finalNet.toLocaleString()}</span>
                             </div>
                         </div>
                     </div>
@@ -696,41 +1253,42 @@
 
                 <div class="inv-footer-area">
                     <div style="text-align:left;">
-                        <p style="margin:0 0 4px; font-weight:700; font-size:13px; color:#09090B;">Algum Creations</p>
-                        <p style="margin:0; font-size:11px; color:#A1A1AA; font-weight:500;">Jamalpur (Munger), Bihar | +91 7352185767</p>
+                        <p style="margin:0 0 4px; font-weight:700; font-size:13px; color:#000000; letter-spacing:0.5px;">BRANDFLY</p>
+                        <p style="margin:0; font-size:11px; color:#737373; font-weight:500;">Jamalpur (Munger), Bihar | +91 7352185767</p>
                     </div>
                     <div style="text-align:right;">
-                        <p style="margin:0 0 4px; font-size:11px; color:#A1A1AA; font-weight:700; text-transform:uppercase; letter-spacing:1px;">This is a digitally verified document</p>
+                        <p style="margin:0; font-size:10px; color:#737373; font-weight:700; text-transform:uppercase; letter-spacing:1.2px;">Digitally Verified Document</p>
                     </div>
                 </div>
             </div>`;
 
-        // 100% untouched full paid receipt logic
+        // Payment Receipt
         const receiptArea = document.getElementById('receiptArea');
         receiptArea.style.display = 'block';
         receiptArea.innerHTML = `
-            <div id="captureReceiptNode" class="invoice-card" style="font-family: 'Plus Jakarta Sans', sans-serif; border-top: 4px solid #09090B;">
-                
-                <div class="inv-header">
+            <div id="captureReceiptNode" class="invoice-card" style="font-family: 'Poppins', sans-serif;">
+
+                <div class="inv-header-dark">
                     <div class="inv-brand-box">
-                        <img src="https://i.ibb.co/933TXyCF/20260618-221353.png" alt="Algum Creations Logo" border="0" style="height: 100px; object-fit: contain; margin-left: -10px;">
+                        <img src="${BRAND_LOGO}" alt="BrandFly" border="0" style="height: 68px; object-fit: contain; object-position: left center;">
+                        <p style="margin: 4px 0 0; font-size: 10px; font-weight: 700; color: #A3A3A3; letter-spacing: 2.5px; text-transform: uppercase;">Make Your Brand Fly</p>
                     </div>
                     <div style="text-align:right; display:flex; flex-direction:column; justify-content:center;">
-                        <p style="margin:0 0 4px; font-size:10px; font-weight:700; color:#A1A1AA; text-transform:uppercase; letter-spacing:2px;">Payment Receipt</p>
-                        <p style="margin:0 0 12px; font-size:22px; font-weight:800; color:#09090B; letter-spacing:-0.5px;">#${recNo}</p>
-                        <div><span class="inv-badge" style="background: #09090B; color: #FFFFFF;">✓ RECEIVED</span></div>
+                        <p style="margin:0 0 4px; font-size:10px; font-weight:700; color:#A3A3A3; text-transform:uppercase; letter-spacing:2px;">Payment Receipt</p>
+                        <p style="margin:0 0 12px; font-size:20px; font-weight:700; color:#FFFFFF; letter-spacing:0px;">#${recNo}</p>
+                        <div><span class="inv-badge badge-paid">✓ RECEIVED</span></div>
                     </div>
                 </div>
 
-                <div style="padding: 40px 60px; display:flex; justify-content:space-between; border-bottom: 1px solid #F4F4F5;">
+                <div style="padding: 36px 56px; display:flex; justify-content:space-between; border-bottom: 1px solid #E5E5E5;">
                     <div>
-                        <p style="margin:0 0 6px; color:#A1A1AA; font-weight:700; text-transform:uppercase; font-size:10px; letter-spacing:1.5px;">Received From</p>
-                        <p style="margin:0 0 4px; font-weight:700; font-size:18px; color:#09090B;">${customer}</p>
-                        <p style="margin:0; color:#71717A; font-weight:500; font-size:14px;">+91 ${mobile}</p>
+                        <p style="margin:0 0 6px; color:#737373; font-weight:700; text-transform:uppercase; font-size:10px; letter-spacing:1.5px;">Received From</p>
+                        <p style="margin:0 0 4px; font-weight:700; font-size:18px; color:#000000;">${customer}</p>
+                        <p style="margin:0; color:#525252; font-weight:500; font-size:13px;">+91 ${mobile}</p>
                     </div>
                     <div style="text-align:right;">
-                        <p style="margin:0 0 6px; color:#A1A1AA; font-weight:700; text-transform:uppercase; font-size:10px; letter-spacing:1.5px;">Payment Date</p>
-                        <p style="margin:0; font-weight:600; font-size:16px; color:#09090B;">${new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'})}</p>
+                        <p style="margin:0 0 6px; color:#737373; font-weight:700; text-transform:uppercase; font-size:10px; letter-spacing:1.5px;">Payment Date</p>
+                        <p style="margin:0; font-weight:700; font-size:15px; color:#000000;">${displayDate}</p>
                     </div>
                 </div>
 
@@ -746,24 +1304,22 @@
                     </thead>
                     <tbody>${itemsHtml}</tbody>
                 </table>
-                
-                <div style="padding: 20px 60px 40px; display:flex; justify-content:space-between; align-items:flex-end;">
-                    <div style="width:40%;">
-                        <div style="background:#FAFAFA; color:#09090B; padding:24px; border-radius:12px; border:1px solid #E4E4E7; text-align:left;">
-                            <div style="font-weight:700; font-size:10px; color:#A1A1AA; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Payment Channel</div>
-                            <div style="font-weight:700; font-size:16px; color:#09090B; display:flex; align-items:center; gap:8px;">
-                                <span style="font-size:20px;">💳</span> ${document.getElementById('paymentMode').value}
-                            </div>
+
+                <div style="padding: 16px 56px 32px; display:flex; justify-content:space-between; align-items:flex-end;">
+                    <div style="width:42%;">
+                        <div style="background:#FAFAFA; color:#000000; padding:22px; border:1px solid #E5E5E5; text-align:left;">
+                            <div style="font-weight:700; font-size:10px; color:#737373; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:6px;">Payment Channel</div>
+                            <div style="font-weight:700; font-size:15px; color:#000000;">${document.getElementById('paymentMode').value}</div>
                         </div>
                     </div>
                     <div style="width:50%;">
-                        <div style="background:#09090B; padding:32px; border-radius:16px; color:white; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-size:13px; color:#A1A1AA; font-weight:500;">
-                                <span>Invoice Total</span><span style="color:#FFFFFF;">₹${calc.finalNet.toLocaleString()}</span>
+                        <div style="background:#000000; padding:28px; color:#FFFFFF;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:13px; color:#A3A3A3; font-weight:500;">
+                                <span>Invoice Total</span><span style="color:#FFFFFF; font-weight:700;">₹${calc.finalNet.toLocaleString()}</span>
                             </div>
-                            <div style="border-top:1px solid rgba(255,255,255,0.15); padding-top:20px; display:flex; justify-content:space-between; align-items:center;">
-                                <span style="font-weight:700; font-size:11px; text-transform:uppercase; color:#A1A1AA; letter-spacing:1px;">Amount Received</span>
-                                <span style="font-weight:800; font-size:28px; color:#FFFFFF; letter-spacing:-1px;">₹${calc.finalNet.toLocaleString()}</span>
+                            <div style="border-top:1px solid #333333; padding-top:16px; display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-weight:700; font-size:10px; text-transform:uppercase; color:#A3A3A3; letter-spacing:1.5px;">Amount Received</span>
+                                <span style="font-weight:700; font-size:26px; color:#FFFFFF; letter-spacing:-0.5px;">₹${calc.finalNet.toLocaleString()}</span>
                             </div>
                         </div>
                     </div>
@@ -773,22 +1329,22 @@
 
                 <div class="inv-footer-area">
                     <div style="text-align:left;">
-                        <p style="margin:0 0 4px; font-weight:700; font-size:13px; color:#09090B;">Algum Creations</p>
-                        <p style="margin:0; font-size:11px; color:#A1A1AA; font-weight:500;">Jamalpur (Munger), Bihar | +91 7352185767</p>
+                        <p style="margin:0 0 4px; font-weight:700; font-size:13px; color:#000000; letter-spacing:0.5px;">BRANDFLY</p>
+                        <p style="margin:0; font-size:11px; color:#737373; font-weight:500;">Jamalpur (Munger), Bihar | +91 7352185767</p>
                     </div>
                     <div style="text-align:right;">
-                        <p style="margin:0 0 4px; font-size:11px; color:#A1A1AA; font-weight:700; text-transform:uppercase; letter-spacing:1px;">Official Payment Record</p>
+                        <p style="margin:0; font-size:10px; color:#737373; font-weight:700; text-transform:uppercase; letter-spacing:1.2px;">Official Payment Record</p>
                     </div>
                 </div>
             </div>`;
 
-        // Execution of QR codes initialization
+        // QR Code Initialization
         if (balance > 0) {
             if (advReq > 0 && paid === 0) {
                 let remBalance = calc.finalNet - advReq;
-                new QRCode(document.getElementById('advQR'), { text: `upi://pay?pa=${UPI_ID}&pn=AlgumCreations&am=${advReq.toFixed(2)}&cu=INR`, width: 85, height: 85, colorDark : "#09090B", colorLight : "#ffffff" });
-                new QRCode(document.getElementById('balQR'), { text: `upi://pay?pa=${UPI_ID}&pn=AlgumCreations&am=${remBalance.toFixed(2)}&cu=INR`, width: 85, height: 85, colorDark : "#09090B", colorLight : "#ffffff" });
-                
+                new QRCode(document.getElementById('advQR'), { text: `upi://pay?pa=${UPI_ID}&pn=BrandFly&am=${advReq.toFixed(2)}&cu=INR`, width: 85, height: 85, colorDark : "#000000", colorLight : "#FFFFFF" });
+                new QRCode(document.getElementById('balQR'), { text: `upi://pay?pa=${UPI_ID}&pn=BrandFly&am=${remBalance.toFixed(2)}&cu=INR`, width: 85, height: 85, colorDark : "#000000", colorLight : "#FFFFFF" });
+
                 setTimeout(() => {
                     ['advQR', 'balQR'].forEach(id => {
                         const qrCanvas = document.querySelector(`#${id} canvas`);
@@ -803,7 +1359,7 @@
                     });
                 }, 500);
             } else {
-                new QRCode(document.getElementById('finalQR'), { text: `upi://pay?pa=${UPI_ID}&pn=AlgumCreations&am=${balance.toFixed(2)}&cu=INR`, width: 100, height: 100, colorDark : "#09090B", colorLight : "#ffffff" });
+                new QRCode(document.getElementById('finalQR'), { text: `upi://pay?pa=${UPI_ID}&pn=BrandFly&am=${balance.toFixed(2)}&cu=INR`, width: 100, height: 100, colorDark : "#000000", colorLight : "#FFFFFF" });
                 setTimeout(() => {
                     const qrCanvas = document.querySelector('#finalQR canvas');
                     if(qrCanvas) {
@@ -817,7 +1373,7 @@
                 }, 500);
             }
         }
-        
+
         document.getElementById('afterButtons').style.display = 'grid';
         area.scrollIntoView({ behavior: 'smooth' });
     }
@@ -832,7 +1388,7 @@
         const mode = document.getElementById('paymentMode').value;
         const balance = Math.max(0, parseFloat(total.replace(/₹|,/g,'')) - parseFloat(paid)).toFixed(2);
         const notes = document.getElementById('customNotes').value.trim();
-        
+
         if(mobile.length < 10) return showToast("Invalid phone number");
 
         let itemsList = "";
@@ -845,65 +1401,65 @@
             if (lineTotal < 0) lineTotal = 0;
 
             if(n) {
-                itemsList += `🔹 *${n}* (x${q}) - ₹${r.toLocaleString()}`;
+                itemsList += `• *${n}* (x${q}) - ₹${r.toLocaleString()}`;
                 if (d > 0) itemsList += ` [Disc: -₹${d.toLocaleString()}]`;
                 itemsList += ` = ₹${lineTotal.toLocaleString()}\n`;
             }
         });
 
-        let msg = ` *ALGUM CREATIONS - CUSTOMER INVOICE*\n`;
+        let msg = `*BRANDFLY — CLIENT INVOICE*\n`;
+        msg += `_Make your brand fly_\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `👤 *Client:* ${name}\n`;
-        msg += `📱 *Mobile:* +91 ${mobile}\n`;
-        msg += `📅 *Date:* ${new Date().toLocaleDateString()}\n`;
+        msg += `*Client:* ${name}\n`;
+        msg += `*Mobile:* +91 ${mobile}\n`;
+        msg += `*Date:* ${new Date().toLocaleDateString()}\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `📦 *Services:*\n${itemsList}`;
+        msg += `*Services:*\n${itemsList}`;
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `💰 *PAYMENT SUMMARY:*\n`;
-        msg += `🔸 Final Amount: ${total}\n`;
-        
+        msg += `*PAYMENT SUMMARY*\n`;
+        msg += `Final Amount: *${total}*\n`;
+
         if(parseFloat(disc.replace(/[^\d.]/g,'')) > 0) {
-             msg += `🔴 Global Disc Applied: ${disc}\n`;
+            msg += `Global Discount: ${disc}\n`;
         }
-        
+
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `✅ *Amt Paid:* ₹${paid}\n`;
-        msg += `💳 *Channel:* ${mode}\n`;
-        
+        msg += `*Amount Paid:* ₹${paid}\n`;
+        msg += `*Channel:* ${mode}\n`;
+
         if(notes) {
-            msg += `\n📝 *Note:* ${notes}\n`;
+            msg += `\n*Note:* ${notes}\n`;
         }
 
         if(balance > 0) {
             if(advReq > 0 && parseFloat(paid) === 0) {
                 let remBalance = Math.max(0, parseFloat(total.replace(/₹|,/g,'')) - advReq).toFixed(2);
-                msg += `\n⚠️ *PAYMENT DUE: ₹${parseFloat(balance).toLocaleString()}*\n\n`;
-                msg += `🔗 *Tap to Pay Advance (₹${advReq}):*\nupi://pay?pa=${UPI_ID}&pn=AlgumCreations&am=${advReq}&cu=INR\n\n`;
-                msg += `🔗 *Tap to Pay Balance (₹${remBalance}):*\nupi://pay?pa=${UPI_ID}&pn=AlgumCreations&am=${remBalance}&cu=INR\n`;
+                msg += `\n*PAYMENT DUE: ₹${parseFloat(balance).toLocaleString()}*\n\n`;
+                msg += `*Pay Advance (₹${advReq}):*\nupi://pay?pa=${UPI_ID}&pn=BrandFly&am=${advReq}&cu=INR\n\n`;
+                msg += `*Pay Balance (₹${remBalance}):*\nupi://pay?pa=${UPI_ID}&pn=BrandFly&am=${remBalance}&cu=INR\n`;
             } else {
-                msg += `\n⚠️ *BALANCE DUE: ₹${parseFloat(balance).toLocaleString()}*\n\n`;
-                msg += `🔗 *Tap to Pay Balance:*\nupi://pay?pa=${UPI_ID}&pn=AlgumCreations&am=${balance}&cu=INR\n`;
+                msg += `\n*BALANCE DUE: ₹${parseFloat(balance).toLocaleString()}*\n\n`;
+                msg += `*Pay Balance:*\nupi://pay?pa=${UPI_ID}&pn=BrandFly&am=${balance}&cu=INR\n`;
             }
         } else {
-            msg += `🟢 *Status:* SETTLED (FULLY PAID)\n`;
+            msg += `*Status:* SETTLED (FULLY PAID)\n`;
         }
-        msg += `\n_Thank you for choosing Algum Creations for your branding needs._`;
-        
+        msg += `\n_Thank you for partnering with BrandFly._`;
+
         window.open(`https://wa.me/91${mobile}?text=${encodeURIComponent(msg)}`);
     }
 
     function downloadInvoice() {
         const node = document.getElementById("captureNode");
-        showToast("Rendering High-Res Image...");
-        
-        html2canvas(node, { 
-            scale: 3, 
-            backgroundColor: '#ffffff', 
+        showToast("Rendering High-Res Invoice...");
+
+        html2canvas(node, {
+            scale: 3,
+            backgroundColor: '#ffffff',
             useCORS: true,
             allowTaint: true,
             logging: false,
             onclone: (clonedDoc) => {
-                // Ensuring all possibilities of QRs are visible
                 const clonedFinal = clonedDoc.getElementById('finalQR');
                 if(clonedFinal) clonedFinal.style.opacity = "1";
                 const clonedAdv = clonedDoc.getElementById('advQR');
@@ -914,8 +1470,8 @@
         }).then(canvas => {
             try {
                 const a = document.createElement("a");
-                a.download = `Algum_Invoice_${Date.now()}.png`; 
-                a.href = canvas.toDataURL("image/png", 1.0); 
+                a.download = `BrandFly_Invoice_${Date.now()}.png`;
+                a.href = canvas.toDataURL("image/png", 1.0);
                 a.click();
                 showToast("Invoice saved successfully!");
             } catch (err) {
@@ -929,18 +1485,18 @@
         const node = document.getElementById("captureReceiptNode");
         if(!node) return showToast("Please generate invoice first!");
         showToast("Rendering Payment Receipt...");
-        
-        html2canvas(node, { 
-            scale: 3, 
-            backgroundColor: '#ffffff', 
+
+        html2canvas(node, {
+            scale: 3,
+            backgroundColor: '#ffffff',
             useCORS: true,
             allowTaint: true,
             logging: false
         }).then(canvas => {
             try {
                 const a = document.createElement("a");
-                a.download = `Algum_Receipt_${Date.now()}.png`; 
-                a.href = canvas.toDataURL("image/png", 1.0); 
+                a.download = `BrandFly_Receipt_${Date.now()}.png`;
+                a.href = canvas.toDataURL("image/png", 1.0);
                 a.click();
                 showToast("Payment Receipt saved successfully!");
             } catch (err) {
@@ -956,10 +1512,10 @@
         const items = [];
         document.querySelectorAll('.item-row').forEach(row => {
             items.push({
-                name: row.querySelector('.row-name').value, 
-                qty: row.querySelector('.row-qty').value, 
+                name: row.querySelector('.row-name').value,
+                qty: row.querySelector('.row-qty').value,
                 rate: row.querySelector('.row-rate').value,
-                discount: row.querySelector('.row-disc').value 
+                discount: row.querySelector('.row-disc').value
             });
         });
 
@@ -967,9 +1523,9 @@
         const mode = document.getElementById('paymentMode') ? document.getElementById('paymentMode').value : "Online UPI";
         const advAmt = document.getElementById('advAmount') ? document.getElementById('advAmount').value : "0";
 
-        localStorage.setItem('algum_bill_draft_v3', JSON.stringify({
-            name: document.getElementById('customer').value, 
-            mob: document.getElementById('mobile').value, 
+        localStorage.setItem('brandfly_bill_draft', JSON.stringify({
+            name: document.getElementById('customer').value,
+            mob: document.getElementById('mobile').value,
             items,
             notes,
             mode,
@@ -986,18 +1542,18 @@
     }
 
     function loadDraft() {
-        const saved = localStorage.getItem('algum_bill_draft_v3');
+        const saved = localStorage.getItem('brandfly_bill_draft');
         if(!saved) return false;
         const d = JSON.parse(saved);
-        
+
         document.getElementById('customer').value = d.name || "";
         document.getElementById('mobile').value = d.mob || "";
         if(d.notes) document.getElementById('customNotes').value = d.notes;
         if(d.mode) document.getElementById('paymentMode').value = d.mode;
         if(d.advAmt) document.getElementById('advAmount').value = d.advAmt;
-        
+
         if(d.items?.length) d.items.forEach(i => addItemRow(i));
-        validateMobile(); 
+        validateMobile();
         return !!d.items?.length;
     }
 
@@ -1005,4 +1561,3 @@
 </script>
 </body>
 </html>
-
