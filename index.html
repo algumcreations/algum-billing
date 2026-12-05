@@ -707,63 +707,6 @@
             align-items: center;
         }
 
-        .inv-brand-box {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .inv-badge {
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            display: inline-block;
-            letter-spacing: 1.5px;
-        }
-        .badge-paid {
-            background: #FFFFFF;
-            color: #000000;
-        }
-        .badge-due {
-            background: transparent;
-            color: #FFFFFF;
-            border: 1px solid #FFFFFF;
-        }
-
-        .inv-table {
-            width: calc(100% - 112px);
-            margin: 36px 56px;
-            border-collapse: collapse;
-        }
-        .inv-table th {
-            text-align: left;
-            padding: 14px 0;
-            font-size: 10px;
-            color: #737373;
-            text-transform: uppercase;
-            border-bottom: 2px solid #000000;
-            letter-spacing: 1.5px;
-            font-weight: 700;
-        }
-        .inv-table td {
-            padding: 18px 0;
-            border-bottom: 1px solid #E5E5E5;
-            font-size: 13px;
-            font-weight: 500;
-            color: #000000;
-        }
-
-        .inv-footer-area {
-            padding: 36px 56px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            border-top: 1px solid #E5E5E5;
-            margin-top: 24px;
-        }
-
         /* Toast */
         #toast {
             position: fixed;
@@ -1072,6 +1015,47 @@
     <div class="shortcut-item"><span class="shortcut-key">Alt + N</span> New Service Row</div>
     <div class="shortcut-item"><span class="shortcut-key">Alt + G</span> Generate Invoice</div>
     <div class="shortcut-item"><span class="shortcut-key">Alt + C</span> Clear Form</div>
+</div>
+
+<script>
+    const UPI_ID = "tinu01jmp@oksbi";
+    const SHEET_API = "https://script.google.com/macros/s/AKfycbz7L7LsHuTui703d62Yt4PO4Wtw69a4ALM-eVJqJmalwYcygLgq6EPPS8kuwRQNh28dcQ/exec";
+    const BRAND_LOGO = "https://i.ibb.co/hxgB8cJf/20261205-145139.png";
+
+    const inventory = [
+        {name:"Classic Poster Design", price:499, gst:18},
+        {name:"Premium Poster Design", price:799, gst:18},
+        {name:"Duo Business Pack", price:1199, gst:18},
+        {name:"Trio Growth Pack", price:1799, gst:18},
+        {name:"Ultimate Branding Pack", price:2399, gst:18},
+        {name:"Classic Single Page Invitation", price:699, gst:18},
+        {name:"Luxury Single Page Invitation", price:999, gst:18},
+        {name:"Grand 4-Page Wedding Invitation", price:1499, gst:18},
+        {name:"Essential Logo Identity", price:1499, gst:18},
+        {name:"Elite Brand Logo Package", price:2999, gst:18},
+        {name:"Single Page Menu", price:799, gst:18},
+        {name:"Double Page Menu", price:1299, gst:18},
+        {name:"Banner Design (Per Feet)", price:79, gst:18},
+        {name:"Professional Editing", price:259, gst:18},
+        {name:"Instagram Basic Editing", price:130, gst:18},
+        {name:"Algum Posters", price:200, gst:18},
+        {name:"Monthly Poster Pack", price:3000, gst:18},
+        {name:"Social Media Growth Pack Of 30 Reels", price:5000, gst:18},
+        {name:"Social Media Chhotu Edit", price:100, gst:18}
+    ];
+
+    let autoSaveTimeout;
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+        if (e.altKey) {
+            const key = e.key.toLowerCase();
+            if (key === 'n') { e.preventDefault(); addItemRow(); }
+            if (key === 'g') { e.preventDefault(); generateInvoice(); }
+            if (key === 'c') { e.preventDefault(); clearForm(); }
+        }
+    });
+
     // Helper to render a single crisp, borderless QR code without duplicate images
     function renderCrispQR(containerId, text, size) {
         const el = document.getElementById(containerId);
@@ -1101,19 +1085,6 @@
             }
         }, 120);
     }
-
-    function generateQuickQR(type) {
-        const calc = updateCalculations();
-        let amt = type === 'full' ? calc.finalNet : (parseFloat(document.getElementById('quickPayAmount').value) || 0);
-        if (amt <= 0) return showToast("Please specify amount");
-
-        const upi = `upi://pay?pa=${UPI_ID}&pn=BrandFly&am=${amt.toFixed(2)}&cu=INR`;
-        const cont = document.getElementById('quickQRContainer');
-        cont.innerHTML = `<div style="font-weight:700; margin-bottom:14px; font-size:11px; color: var(--ink-muted); letter-spacing: 1.5px; text-transform: uppercase;">SCAN TO PAY ₹${amt.toLocaleString()}</div><div id="qQR" style="display:inline-block; background:#FFFFFF; padding:10px;"></div>`;
-
-        renderCrispQR('qQR', upi, 160);
-    }
-    });
 
     function validateMobile() {
         const val = document.getElementById('mobile').value;
@@ -1245,26 +1216,9 @@
 
         const upi = `upi://pay?pa=${UPI_ID}&pn=BrandFly&am=${amt.toFixed(2)}&cu=INR`;
         const cont = document.getElementById('quickQRContainer');
-        cont.innerHTML = `<div style="font-weight:700; margin-bottom:16px; font-size:11px; color: var(--ink-muted); letter-spacing: 1.5px; text-transform: uppercase;">SCAN TO PAY ₹${amt.toLocaleString()}</div><div id="qQR" style="display:inline-block; padding:16px; background:#FFFFFF; border-radius:12px; border: 1px solid var(--border);"></div>`;
+        cont.innerHTML = `<div style="font-weight:700; margin-bottom:14px; font-size:11px; color: var(--ink-muted); letter-spacing: 1.5px; text-transform: uppercase;">SCAN TO PAY ₹${amt.toLocaleString()}</div><div id="qQR" style="display:inline-block; background:#FFFFFF; padding:10px;"></div>`;
 
-        new QRCode(document.getElementById('qQR'), {
-            text: upi,
-            width: 160,
-            height: 160,
-            colorDark: "#000000",
-            colorLight: "#FFFFFF"
-        });
-
-        setTimeout(() => {
-            const canv = document.querySelector('#qQR canvas');
-            if (canv) {
-                const img = document.createElement('img');
-                img.src = canv.toDataURL('image/png');
-                img.style.width = '160px';
-                canv.style.display = 'none';
-                document.getElementById('qQR').appendChild(img);
-            }
-        }, 300);
+        renderCrispQR('qQR', upi, 160);
     }
 
     async function fetchClient() {
