@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1101,6 +1101,84 @@
     ];
 
     let autoSaveTimeout;
+    let isLoadingDraft = false;
+    let cachedLogoDataUrl = null;
+    let logoPreloadPromise = null;
+
+    // Safe localStorage wrapper to prevent errors in restricted browsers/WebViews
+    const safeStorage = {
+        get(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        },
+        set(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) {}
+        },
+        remove(key) {
+            try { localStorage.removeItem(key); } catch (e) {}
+        }
+    };
+
+    // Preload BrandFly logo as a CORS-clean DataURL so html2canvas always prints it in PNG downloads
+    function preloadExportLogo() {
+        if (logoPreloadPromise) return logoPreloadPromise;
+        const sources = [
+            "https://wsrv.nl/?url=i.ibb.co/hxgB8cJf/20261205-145139.png&output=png",
+            BRAND_LOGO
+        ];
+
+        const tryLoad = (url) => new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => {
+                try {
+                    const c = document.createElement("canvas");
+                    c.width = img.naturalWidth || 200;
+                    c.height = img.naturalHeight || 200;
+                    const ctx = c.getContext("2d");
+                    ctx.drawImage(img, 0, 0);
+                    resolve(c.toDataURL("image/png"));
+                } catch (e) {
+                    resolve(null);
+                }
+            };
+            img.onerror = () => resolve(null);
+            img.src = url;
+        });
+
+        logoPreloadPromise = (async () => {
+            for (const src of sources) {
+                const dataUrl = await tryLoad(src);
+                if (dataUrl) {
+                    cachedLogoDataUrl = dataUrl;
+                    return dataUrl;
+                }
+            }
+            return null;
+        })();
+
+        return logoPreloadPromise;
+    }
+
+    // Inject CORS-safe logo into html2canvas clone so logo never disappears on download
+    function applyLogoForExport(clonedDoc) {
+        const logoImgs = clonedDoc.querySelectorAll('.inv-brand-lockup img');
+        logoImgs.forEach(img => {
+            if (cachedLogoDataUrl) {
+                img.src = cachedLogoDataUrl;
+                img.removeAttribute('crossorigin');
+            } else {
+                // Offline fallback crisp white BrandFly B mark
+                const svg = clonedDoc.createElementNS("http://www.w3.org/2000/svg", "svg");
+                svg.setAttribute("viewBox", "0 0 120 100");
+                svg.setAttribute("width", "54");
+                svg.setAttribute("height", "46");
+                svg.style.display = "block";
+                svg.style.flexShrink = "0";
+                svg.innerHTML = `<path fill="#FFFFFF" d="M12 10h62c18 0 30 9 30 22 0 9-6 16-15 19 12 3 19 11 19 22 0 16-14 27-34 27H12V68h58c7 0 12-3 12-8s-5-8-12-8H12V36h54c6 0 10-3 10-7s-4-7-10-7H12V10z"/><rect x="12" y="25" width="38" height="6" fill="#000000"/><rect x="12" y="45" width="28" height="6" fill="#000000"/>`;
+                img.parentNode.replaceChild(svg, img);
+            }
+        });
+    }
 
     // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
@@ -1158,7 +1236,7 @@
 
     function closeTutorial() {
         document.getElementById('tutorialOverlay').style.display = 'none';
-        localStorage.setItem('brandfly_tut_seen', 'true');
+        safeStorage.set('brandfly_tut_seen', 'true');
     }
 
     function showToast(m) {
@@ -1172,7 +1250,7 @@
         const b = document.body;
         const next = b.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         b.setAttribute('data-theme', next);
-        localStorage.setItem('brandfly_theme', next);
+        safeStorage.set('brandfly_theme', next);
     }
 
     // Custom Modal Confirmation (No native confirm())
@@ -1185,15 +1263,15 @@
     }
 
     function executeClearForm() {
-        localStorage.removeItem('brandfly_bill_draft');
+        safeStorage.remove('brandfly_bill_draft');
         location.reload();
     }
 
     function init() {
-        if (localStorage.getItem('brandfly_tut_seen') === 'true') {
+        if (safeStorage.get('brandfly_tut_seen') === 'true') {
             document.getElementById('tutorialOverlay').style.display = 'none';
         }
-        document.body.setAttribute('data-theme', localStorage.getItem('brandfly_theme') || 'light');
+        document.body.setAttribute('data-theme', safeStorage.get('brandfly_theme') || 'light');
         document.getElementById('billDate').valueAsDate = new Date();
 
         const dl = document.getElementById('itemsData');
@@ -1203,7 +1281,11 @@
             dl.appendChild(opt);
         });
 
-        if (!loadDraft()) addItemRow();
+        preloadExportLogo();
+
+        if (!loadDraft()) {
+            addItemRow();
+        }
     }
 
     function addItemRow(data = {name: "", qty: 1, rate: 0, discount: 0}) {
@@ -1693,18 +1775,20 @@
         window.open(`https://wa.me/91${mobile}?text=${encodeURIComponent(msg)}`);
     }
 
-    function downloadInvoice() {
+    async function downloadInvoice() {
         const node = document.getElementById("captureNode");
         if (!node) return showToast("Please generate invoice first");
         showToast("Rendering High-Res Invoice...");
+        await preloadExportLogo();
 
         html2canvas(node, {
             scale: 3,
             backgroundColor: '#ffffff',
             useCORS: true,
-            allowTaint: true,
+            allowTaint: false,
             logging: false,
             onclone: (clonedDoc) => {
+                applyLogoForExport(clonedDoc);
                 ['finalQR', 'advQR', 'balQR'].forEach(id => {
                     const el = clonedDoc.getElementById(id);
                     if (el) el.style.opacity = "1";
@@ -1724,17 +1808,21 @@
         });
     }
 
-    function downloadReceipt() {
+    async function downloadReceipt() {
         const node = document.getElementById("captureReceiptNode");
         if (!node) return showToast("Please generate invoice first");
         showToast("Rendering Payment Receipt...");
+        await preloadExportLogo();
 
         html2canvas(node, {
             scale: 3,
             backgroundColor: '#ffffff',
             useCORS: true,
-            allowTaint: true,
-            logging: false
+            allowTaint: false,
+            logging: false,
+            onclone: (clonedDoc) => {
+                applyLogoForExport(clonedDoc);
+            }
         }).then(canvas => {
             try {
                 const a = document.createElement("a");
@@ -1750,6 +1838,7 @@
     }
 
     function saveDraft() {
+        if (isLoadingDraft) return;
         clearTimeout(autoSaveTimeout);
 
         const items = [];
@@ -1762,18 +1851,21 @@
             });
         });
 
-        const notes = document.getElementById('customNotes') ? document.getElementById('customNotes').value : "";
-        const mode = document.getElementById('paymentMode') ? document.getElementById('paymentMode').value : "Online UPI";
-        const advAmt = document.getElementById('advAmount') ? document.getElementById('advAmount').value : "0";
-
-        localStorage.setItem('brandfly_bill_draft', JSON.stringify({
+        const draftData = {
             name: document.getElementById('customer').value,
             mob: document.getElementById('mobile').value,
-            items,
-            notes,
-            mode,
-            advAmt
-        }));
+            billDate: document.getElementById('billDate').value,
+            gstEnabled: document.getElementById('gstEnabled').checked,
+            discount: document.getElementById('discount').value,
+            advAmt: document.getElementById('advAmount').value,
+            paidAmount: document.getElementById('paidAmount').value,
+            quickPayAmount: document.getElementById('quickPayAmount').value,
+            mode: document.getElementById('paymentMode').value,
+            notes: document.getElementById('customNotes').value,
+            items
+        };
+
+        safeStorage.set('brandfly_bill_draft', JSON.stringify(draftData));
 
         const badge = document.getElementById('autoSaveBadge');
         if (badge && items.length > 0) {
@@ -1785,21 +1877,39 @@
     }
 
     function loadDraft() {
-        const saved = localStorage.getItem('brandfly_bill_draft');
+        const saved = safeStorage.get('brandfly_bill_draft');
         if (!saved) return false;
         try {
             const d = JSON.parse(saved);
+            isLoadingDraft = true;
+
             document.getElementById('customer').value = d.name || "";
             document.getElementById('mobile').value = d.mob || "";
-            if (d.notes) document.getElementById('customNotes').value = d.notes;
+            if (d.billDate) document.getElementById('billDate').value = d.billDate;
+            if (typeof d.gstEnabled === 'boolean') document.getElementById('gstEnabled').checked = d.gstEnabled;
+            if (d.discount !== undefined) document.getElementById('discount').value = d.discount;
+            if (d.advAmt !== undefined) document.getElementById('advAmount').value = d.advAmt;
+            if (d.paidAmount !== undefined) document.getElementById('paidAmount').value = d.paidAmount;
+            if (d.quickPayAmount !== undefined) document.getElementById('quickPayAmount').value = d.quickPayAmount;
             if (d.mode) document.getElementById('paymentMode').value = d.mode;
-            if (d.advAmt) document.getElementById('advAmount').value = d.advAmt;
+            if (d.notes !== undefined) document.getElementById('customNotes').value = d.notes;
 
-            if (d.items?.length) d.items.forEach(i => addItemRow(i));
+            const container = document.getElementById('itemsContainer');
+            container.innerHTML = '';
+
+            if (Array.isArray(d.items) && d.items.length > 0) {
+                d.items.forEach(i => addItemRow(i));
+            } else {
+                addItemRow();
+            }
+
             validateMobile();
-            return !!d.items?.length;
+            updateCalculations();
+            return true;
         } catch (e) {
             return false;
+        } finally {
+            isLoadingDraft = false;
         }
     }
 
