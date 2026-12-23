@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -144,10 +144,45 @@
         }
 
         .header-brand img {
-            height: 38px;
+            height: 50px;
             width: auto;
             display: block;
             flex-shrink: 0;
+        }
+
+        .header-tagline {
+            margin: 0;
+            color: #A1A1AA;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: #171717;
+            border: 1px solid #333333;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: var(--pure-white);
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            background: var(--pure-white);
+            color: var(--pure-black);
+            border-color: var(--pure-white);
         }
 
         .header-tagline {
@@ -247,9 +282,98 @@
         }
 
         input:focus, select:focus {
-            border-color: var(--brand-orange);
+            border-color: var(--border-strong);
             background: var(--surface);
-            box-shadow: 0 0 0 3px var(--brand-orange-soft);
+            box-shadow: 0 0 0 3px rgba(113, 113, 122, 0.14);
+        }
+
+        .mobile-input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface-alt);
+            overflow: hidden;
+        }
+
+        .mobile-input-wrapper:focus-within {
+            border-color: var(--border-strong);
+            background: var(--surface);
+            box-shadow: 0 0 0 3px rgba(113, 113, 122, 0.14);
+        }
+
+        .mobile-input-wrapper.valid {
+            border-color: var(--border-strong);
+        }
+
+        .mobile-prefix {
+            color: var(--ink-muted);
+            font-weight: 700;
+            padding: 13px 0 13px 16px;
+            font-size: 14px;
+        }
+
+        .mobile-input-wrapper input {
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            background: transparent;
+            padding-left: 10px;
+        }
+        .mobile-input-wrapper input:focus {
+            box-shadow: none;
+        }
+
+        .btn-sync {
+            background: var(--invert-bg);
+            color: var(--invert-ink);
+            border: 1px solid var(--invert-bg);
+            padding: 13px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            height: 49px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-sync:hover {
+            opacity: 0.88;
+        }
+
+        .upload-zone {
+            margin-top: 24px;
+            padding: 28px;
+            background: var(--surface-alt);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--border-strong);
+        }
+
+        .btn-subtle {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 10px 22px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--ink);
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .btn-subtle:hover {
+            border-color: var(--border-strong);
+            background: var(--invert-bg);
+            color: var(--invert-ink);
         }
 
         .mobile-input-wrapper {
@@ -389,9 +513,9 @@
             text-transform: uppercase;
         }
         .btn-add-row:hover {
-            border-color: var(--brand-orange);
-            color: var(--brand-orange);
-            background: var(--brand-orange-soft);
+            border-color: var(--border-strong);
+            color: var(--ink);
+            background: var(--surface);
         }
 
         .gst-toggle-card {
@@ -408,8 +532,8 @@
         .gst-icon {
             width: 44px;
             height: 44px;
-            background: var(--brand-orange);
-            color: var(--pure-white);
+            background: var(--invert-bg);
+            color: var(--invert-ink);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -446,11 +570,11 @@
             border-radius: 50%;
         }
         input:checked + .slider {
-            background: var(--brand-orange);
+            background: var(--invert-bg);
         }
         input:checked + .slider:before {
             transform: translateX(22px);
-            background: var(--pure-white);
+            background: var(--invert-ink);
         }
 
         .breakdown-card {
@@ -460,7 +584,7 @@
             padding: 36px 40px;
             margin: 36px 0;
             border: 1px solid #27272A;
-            border-top: 3px solid var(--brand-orange);
+            border-top: 2px solid var(--brand-orange);
             position: relative;
             overflow: hidden;
         }
@@ -492,7 +616,7 @@
         .total-row span:first-child {
             font-size: 13px;
             letter-spacing: 2px;
-            color: var(--brand-orange);
+            color: #A1A1AA;
         }
         .total-row span:last-child {
             font-size: 32px;
@@ -512,8 +636,8 @@
             position: absolute;
             top: -13px;
             left: 32px;
-            background: var(--brand-orange);
-            color: var(--pure-white);
+            background: var(--invert-bg);
+            color: var(--invert-ink);
             padding: 5px 14px;
             border-radius: 999px;
             font-size: 10px;
@@ -536,7 +660,7 @@
             padding: 0;
         }
         #quickPayAmount:focus {
-            border-bottom-color: var(--brand-orange);
+            border-bottom-color: var(--border-strong);
             box-shadow: none;
         }
 
@@ -555,14 +679,13 @@
         }
 
         .btn-main {
-            background: var(--brand-orange);
-            color: var(--pure-white);
-            border-color: var(--brand-orange);
+            background: var(--invert-bg);
+            color: var(--invert-ink);
+            border-color: var(--invert-bg);
             width: 100%;
         }
         .btn-main:hover {
-            background: var(--brand-orange-hover);
-            border-color: var(--brand-orange-hover);
+            opacity: 0.88;
         }
 
         .btn-secondary {
@@ -572,8 +695,8 @@
             width: 100%;
         }
         .btn-secondary:hover {
-            border-color: var(--brand-orange);
-            color: var(--brand-orange);
+            border-color: var(--border-strong);
+            color: var(--ink);
             background: var(--surface);
         }
 
@@ -605,7 +728,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 4px solid #FF7A00;
+            border-bottom: 3px solid #FF7A00;
         }
 
         .inv-brand-lockup {
@@ -616,7 +739,7 @@
         }
 
         .inv-brand-lockup img {
-            height: 42px;
+            height: 54px;
             width: auto;
             display: block;
             flex-shrink: 0;
@@ -654,12 +777,12 @@
             letter-spacing: 1.8px;
         }
         .badge-paid {
-            background: #FF7A00;
-            color: #FFFFFF;
+            background: #FFFFFF;
+            color: #000000;
         }
         .badge-due {
             background: transparent;
-            color: #FF7A00;
+            color: #FFFFFF;
             border: 1px solid #FF7A00;
         }
 
@@ -846,8 +969,8 @@
         }
 
         .client-sync-banner {
-            background: var(--brand-orange-soft);
-            border: 1px solid var(--brand-orange);
+            background: var(--surface-alt);
+            border: 1px solid var(--border-strong);
             color: var(--ink);
             padding: 14px 18px;
             border-radius: var(--radius-sm);
@@ -860,8 +983,8 @@
         }
 
         .client-due-pill {
-            background: var(--brand-orange);
-            color: var(--pure-white);
+            background: var(--invert-bg);
+            color: var(--invert-ink);
             padding: 4px 12px;
             border-radius: 6px;
             font-size: 12px;
@@ -871,7 +994,7 @@
         @media (max-width: 768px) {
             body { padding: 14px; }
             .header { padding: 24px 20px; }
-            .header-brand img { height: 30px; }
+            .header-brand img { height: 38px; }
             .app-body { padding: 24px; }
             .grid { grid-template-columns: 1fr; gap: 16px; }
             .grid-auth { grid-template-columns: 1fr !important; }
@@ -891,21 +1014,21 @@
 <div id="tutorialOverlay" class="modal-overlay">
     <div class="modal-card">
         <div class="modal-header-black">
-            <img src="https://i.ibb.co/Gf0Gcrrs/20261220-082625.png" alt="InfiniteBB" style="height: 38px; width: auto; margin: 0 auto 10px; display: block;">
-            <p style="font-size: 10px; color: #FF7A00; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin: 0;">Billing & Invoice Suite</p>
+            <img src="https://i.ibb.co/dsgHCxMY/20261220-082625.png" alt="InfiniteBB" style="height: 50px; width: auto; margin: 0 auto 10px; display: block;">
+            <p style="font-size: 10px; color: #A1A1AA; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; margin: 0;">Envisioning What's Next</p>
         </div>
         <div class="modal-body">
             <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px;">
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
-                    <span style="background: var(--brand-orange); color: var(--pure-white); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px;">1</span>
+                    <span style="background: var(--invert-bg); color: var(--invert-ink); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px;">1</span>
                     <p style="margin:0; font-size: 13px; color: var(--ink); line-height: 1.6;"><b>Client Sync:</b> Fetch existing client profiles and balances directly.</p>
                 </div>
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
-                    <span style="background: var(--brand-orange); color: var(--pure-white); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px;">2</span>
+                    <span style="background: var(--invert-bg); color: var(--invert-ink); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px;">2</span>
                     <p style="margin:0; font-size: 13px; color: var(--ink); line-height: 1.6;"><b>Dynamic Rates:</b> Services auto-fill seamlessly from the master rate list.</p>
                 </div>
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
-                    <span style="background: var(--brand-orange); color: var(--pure-white); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px;">3</span>
+                    <span style="background: var(--invert-bg); color: var(--invert-ink); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px;">3</span>
                     <p style="margin:0; font-size: 13px; color: var(--ink); line-height: 1.6;"><b>Direct Dispatch:</b> Export high-resolution invoices, receipts, and WhatsApp summaries.</p>
                 </div>
             </div>
@@ -932,8 +1055,8 @@
     <!-- Solid Black Editorial Header with InfiniteBB White Logo -->
     <div class="header">
         <div class="header-brand">
-            <img src="https://i.ibb.co/Gf0Gcrrs/20261220-082625.png" alt="InfiniteBB" border="0">
-            <p class="header-tagline">InfiniteBB</p>
+            <img src="https://i.ibb.co/dsgHCxMY/20261220-082625.png" alt="InfiniteBB" border="0">
+            <p class="header-tagline">Envisioning What's Next</p>
         </div>
         <div class="header-btns">
             <button class="icon-btn" onclick="clearForm()" title="Clear Form (Alt+C)">✕</button>
@@ -1072,11 +1195,13 @@
 <script>
     // InfiniteBB Brand Constants
     const BRAND_NAME = "InfiniteBB";
+    const BRAND_TAGLINE = "Envisioning What's Next";
     const BRAND_EMAIL = "help.infinitebb@gmail.com";
     const BRAND_PHONE = "+91 7352185767";
+    const BRAND_INSTAGRAM = "@infinitebb";
     const UPI_ID = "infinitebb@axl";
     const SHEET_API = "https://script.google.com/macros/s/AKfycbz7L7LsHuTui703d62Yt4PO4Wtw69a4ALM-eVJqJmalwYcygLgq6EPPS8kuwRQNh28dcQ/exec";
-    const BRAND_LOGO = "https://i.ibb.co/Gf0Gcrrs/20261220-082625.png";
+    const BRAND_LOGO = "https://i.ibb.co/dsgHCxMY/20261220-082625.png";
     const DRAFT_KEY = "ibb_bill_draft_v2";
 
     const inventory = [
@@ -1132,7 +1257,7 @@
     function preloadExportLogo() {
         if (logoPreloadPromise) return logoPreloadPromise;
         const sources = [
-            "https://wsrv.nl/?url=i.ibb.co/Gf0Gcrrs/20261220-082625.png&output=png",
+            "https://wsrv.nl/?url=i.ibb.co/dsgHCxMY/20261220-082625.png&output=png",
             BRAND_LOGO
         ];
 
@@ -1492,8 +1617,8 @@
             <div class="inv-footer-area">
                 <div>
                     <p style="margin:0 0 4px; font-weight:700; font-size:13px; color:#FFFFFF; letter-spacing:2px; text-transform:uppercase;">${BRAND_NAME}</p>
-                    <p style="margin:0 0 10px; font-size:9px; color:#FF7A00; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Creative Agency</p>
-                    <p style="margin:0; font-size:10px; color:#A1A1AA;">Official Billing Document</p>
+                    <p style="margin:0 0 10px; font-size:9px; color:#A1A1AA; font-weight:500; letter-spacing:2px; text-transform:uppercase;">${BRAND_TAGLINE}</p>
+                    <p style="margin:0; font-size:10px; color:#71717A;">Official Billing Document</p>
                 </div>
                 <div>
                     <p class="inv-footer-heading">Contact Us</p>
@@ -1501,8 +1626,8 @@
                     <p class="inv-footer-line">${BRAND_EMAIL}</p>
                 </div>
                 <div style="text-align:right;">
-                    <p class="inv-footer-heading">UPI Payment</p>
-                    <p class="inv-footer-line" style="font-weight:700; color:#FFFFFF;">${UPI_ID}</p>
+                    <p class="inv-footer-heading">Instagram</p>
+                    <p class="inv-footer-line" style="font-weight:700; color:#FFFFFF;">${BRAND_INSTAGRAM}</p>
                 </div>
             </div>`;
 
@@ -1514,7 +1639,7 @@
                 <div class="inv-header">
                     <div class="inv-brand-lockup">
                         <img src="${BRAND_LOGO}" alt="${BRAND_NAME}" border="0">
-                        <p style="margin:0; font-size:9px; font-weight:700; color:#FF7A00; letter-spacing:3.2px; text-transform:uppercase;">${BRAND_NAME}</p>
+                        <p style="margin:0; font-size:9px; font-weight:500; color:#A1A1AA; letter-spacing:3.2px; text-transform:uppercase;">${BRAND_TAGLINE}</p>
                     </div>
                     <div style="text-align:right; display:flex; flex-direction:column; justify-content:center; align-items:flex-end;">
                         <p style="margin:0 0 4px; font-size:10px; font-weight:700; color:#A1A1AA; text-transform:uppercase; letter-spacing:2.5px;">Invoice</p>
@@ -1608,7 +1733,7 @@
                 <div class="inv-header">
                     <div class="inv-brand-lockup">
                         <img src="${BRAND_LOGO}" alt="${BRAND_NAME}" border="0">
-                        <p style="margin:0; font-size:9px; font-weight:700; color:#FF7A00; letter-spacing:3.2px; text-transform:uppercase;">${BRAND_NAME}</p>
+                        <p style="margin:0; font-size:9px; font-weight:500; color:#A1A1AA; letter-spacing:3.2px; text-transform:uppercase;">${BRAND_TAGLINE}</p>
                     </div>
                     <div style="text-align:right; display:flex; flex-direction:column; justify-content:center; align-items:flex-end;">
                         <p style="margin:0 0 4px; font-size:10px; font-weight:700; color:#A1A1AA; text-transform:uppercase; letter-spacing:2.5px;">Payment Receipt</p>
@@ -1735,6 +1860,7 @@
         });
 
         let msg = `*${BRAND_NAME.toUpperCase()} — OFFICIAL INVOICE*\n`;
+        msg += `_${BRAND_TAGLINE}_\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
         msg += `Hello *${name}*,\n`;
         msg += `Thank you for choosing *${BRAND_NAME}*. Please find your billing summary below:\n\n`;
@@ -1772,7 +1898,8 @@
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
         msg += `Warm regards,\n*Team ${BRAND_NAME}*\n`;
         msg += `📧 ${BRAND_EMAIL}\n`;
-        msg += `📞 ${BRAND_PHONE}`;
+        msg += `📞 ${BRAND_PHONE}\n`;
+        msg += `📸 Instagram: ${BRAND_INSTAGRAM}`;
 
         window.open(`https://wa.me/91${mobile}?text=${encodeURIComponent(msg)}`);
     }
