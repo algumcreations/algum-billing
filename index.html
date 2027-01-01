@@ -134,6 +134,7 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 3px solid var(--brand-orange);
+            gap: 16px;
         }
 
         .header-brand {
@@ -152,41 +153,6 @@
 
         .header-tagline {
             margin: 0;
-            color: #A1A1AA;
-            font-size: 10px;
-            font-weight: 500;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        .header-btns {
-            display: flex;
-            gap: 10px;
-        }
-
-        .icon-btn {
-            background: #171717;
-            border: 1px solid #333333;
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            color: var(--pure-white);
-            font-size: 16px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .icon-btn:hover {
-            background: var(--pure-white);
-            color: var(--pure-black);
-            border-color: var(--pure-white);
-        }
-
-        .header-tagline {
-            margin: 0;
             color: var(--brand-orange);
             font-size: 10px;
             font-weight: 700;
@@ -197,6 +163,8 @@
         .header-btns {
             display: flex;
             gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
         }
 
         .icon-btn {
@@ -218,6 +186,18 @@
             background: var(--brand-orange);
             color: var(--pure-white);
             border-color: var(--brand-orange);
+        }
+
+        .icon-btn.new-bill-btn {
+            background: var(--brand-orange);
+            border-color: var(--brand-orange);
+            color: #FFFFFF;
+            font-size: 22px;
+        }
+
+        .icon-btn.new-bill-btn:hover {
+            background: var(--brand-orange-hover);
+            border-color: var(--brand-orange-hover);
         }
 
         .app-body {
@@ -259,6 +239,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
+            position: relative;
         }
 
         label {
@@ -297,95 +278,6 @@
         }
 
         .mobile-input-wrapper:focus-within {
-            border-color: var(--border-strong);
-            background: var(--surface);
-            box-shadow: 0 0 0 3px rgba(113, 113, 122, 0.14);
-        }
-
-        .mobile-input-wrapper.valid {
-            border-color: var(--border-strong);
-        }
-
-        .mobile-prefix {
-            color: var(--ink-muted);
-            font-weight: 700;
-            padding: 13px 0 13px 16px;
-            font-size: 14px;
-        }
-
-        .mobile-input-wrapper input {
-            border: none;
-            border-radius: 0;
-            box-shadow: none;
-            background: transparent;
-            padding-left: 10px;
-        }
-        .mobile-input-wrapper input:focus {
-            box-shadow: none;
-        }
-
-        .btn-sync {
-            background: var(--invert-bg);
-            color: var(--invert-ink);
-            border: 1px solid var(--invert-bg);
-            padding: 13px 20px;
-            border-radius: var(--radius-sm);
-            font-weight: 700;
-            font-size: 13px;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            height: 49px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .btn-sync:hover {
-            opacity: 0.88;
-        }
-
-        .upload-zone {
-            margin-top: 24px;
-            padding: 28px;
-            background: var(--surface-alt);
-            border: 1px dashed var(--border);
-            border-radius: var(--radius-md);
-            text-align: center;
-        }
-
-        .upload-zone:hover {
-            border-color: var(--border-strong);
-        }
-
-        .btn-subtle {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 10px 22px;
-            border-radius: var(--radius-sm);
-            font-weight: 700;
-            cursor: pointer;
-            color: var(--ink);
-            font-size: 12px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-        .btn-subtle:hover {
-            border-color: var(--border-strong);
-            background: var(--invert-bg);
-            color: var(--invert-ink);
-        }
-
-        .mobile-input-wrapper {
-            display: flex;
-            align-items: center;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            background: var(--surface-alt);
-            overflow: hidden;
-        }
-
-        .mobile-input-wrapper:focus-within {
             border-color: var(--brand-orange);
             background: var(--surface);
             box-shadow: 0 0 0 3px var(--brand-orange-soft);
@@ -411,6 +303,46 @@
         }
         .mobile-input-wrapper input:focus {
             box-shadow: none;
+        }
+
+        /* Client Auto-Suggest Dropdown */
+        .suggest-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border: 1px solid var(--brand-orange);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            z-index: 200;
+            max-height: 220px;
+            overflow-y: auto;
+            display: none;
+        }
+        .suggest-item {
+            padding: 10px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .suggest-item:last-child {
+            border-bottom: none;
+        }
+        .suggest-item:hover {
+            background: var(--brand-orange-soft);
+        }
+        .suggest-main {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .suggest-sub {
+            font-size: 11px;
+            color: var(--ink-muted);
         }
 
         .btn-sync {
@@ -700,7 +632,6 @@
             background: var(--surface);
         }
 
-        /* --- NEW: Brand Orange Accent Button for WhatsApp Group Share --- */
         .btn-orange {
             background: var(--brand-orange);
             color: var(--pure-white);
@@ -712,7 +643,17 @@
             border-color: var(--brand-orange-hover);
         }
 
-        /* --- NEW: Invoice Ready Status Banner --- */
+        .btn-danger {
+            background: rgba(220, 38, 38, 0.1);
+            color: #dc2626;
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            width: 100%;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+            color: #FFFFFF;
+        }
+
         .ready-banner {
             display: none;
             margin-top: 24px;
@@ -745,7 +686,7 @@
 
         .invoice-card {
             width: 780px;
-            min-height: 1040px; /* Exact 3:4 (1080x1440) aspect ratio */
+            min-height: 1040px;
             margin: 0 auto;
             background: #FFFFFF;
             color: #000000;
@@ -935,12 +876,13 @@
             font-size: 13px;
             font-weight: 700;
             display: none;
-            z-index: 10001;
+            z-index: 10005;
             border: 1px solid var(--brand-orange);
             box-shadow: var(--shadow-lg);
+            text-align: center;
         }
 
-        /* Modals (Onboarding & Custom Confirmation) */
+        /* Modals */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -1027,7 +969,7 @@
             font-weight: 700;
         }
 
-        /* --- History Drawer & Extra Utilities Styles --- */
+        /* History Drawer */
         .history-list {
             max-height: 420px;
             overflow-y: auto;
@@ -1110,7 +1052,7 @@
             letter-spacing: 0.5px;
         }
 
-        /* --- NEW: Last 30 Days Local Client Stats Banner --- */
+        /* Last 30 Days Local Client Stats Banner */
         .local-stats-banner {
             background: var(--surface-alt);
             border: 1px solid var(--border);
@@ -1147,11 +1089,11 @@
             color: var(--brand-orange);
         }
 
-        /* --- NEW: Integrated Analytics Dashboard Modal Styles --- */
+        /* Integrated Analytics Dashboard Modal */
         .dash-modal-card {
             background: var(--surface);
             width: 100%;
-            max-width: 980px;
+            max-width: 1020px;
             max-height: 90vh;
             border-radius: var(--radius-lg);
             overflow: hidden;
@@ -1237,7 +1179,7 @@
         .dash-table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 620px;
+            min-width: 720px;
         }
         .dash-table thead tr {
             background: var(--pure-black);
@@ -1256,7 +1198,7 @@
         }
         .dash-table tbody tr:hover { background: var(--surface-alt); }
         .dash-act-btn {
-            padding: 4px 9px;
+            padding: 4px 8px;
             border-radius: 6px;
             border: 1px solid var(--border);
             background: var(--surface-alt);
@@ -1265,13 +1207,28 @@
             font-weight: 700;
             cursor: pointer;
             margin-right: 4px;
+            margin-bottom: 3px;
             white-space: nowrap;
         }
         .dash-act-btn:hover { border-color: var(--brand-orange); color: var(--brand-orange); }
         .dash-act-btn.paid-btn { background: rgba(22, 163, 74, 0.12); color: #16a34a; border-color: rgba(22, 163, 74, 0.3); }
         .dash-act-btn.remind-btn { background: var(--brand-orange-soft); color: var(--brand-orange); border-color: rgba(255, 122, 0, 0.35); }
+        .dash-act-btn.group-btn { background: rgba(37, 211, 102, 0.12); color: #15803d; border-color: rgba(37, 211, 102, 0.35); }
+        .dash-act-btn.del-btn { background: rgba(220, 38, 38, 0.08); color: #dc2626; border-color: rgba(220, 38, 38, 0.25); }
+
         @media (max-width: 768px) {
             .dash-stats-grid { grid-template-columns: repeat(2, 1fr); }
+            body { padding: 14px; }
+            .header { padding: 24px 20px; }
+            .header-brand img { height: 38px; }
+            .icon-btn { width: 40px; height: 40px; }
+            .app-body { padding: 24px; }
+            .grid { grid-template-columns: 1fr; gap: 16px; }
+            .grid-auth { grid-template-columns: 1fr !important; }
+            .item-row { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+            .breakdown-card { padding: 24px; }
+            .quick-pay-section { padding: 28px 20px; }
+            .shortcuts-bar { display: none; }
         }
 
         @media print {
@@ -1280,19 +1237,6 @@
             .header, .app-body > *:not(#invoiceArea), .shortcuts-bar, #toast, .auto-save-badge, .modal-overlay { display: none !important; }
             #invoiceArea { display: block !important; margin: 0 !important; overflow: visible !important; }
             .invoice-card { box-shadow: none !important; border: none !important; margin: 0 auto !important; }
-        }
-
-        @media (max-width: 768px) {
-            body { padding: 14px; }
-            .header { padding: 24px 20px; }
-            .header-brand img { height: 38px; }
-            .app-body { padding: 24px; }
-            .grid { grid-template-columns: 1fr; gap: 16px; }
-            .grid-auth { grid-template-columns: 1fr !important; }
-            .item-row { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
-            .breakdown-card { padding: 24px; }
-            .quick-pay-section { padding: 28px 20px; }
-            .shortcuts-bar { display: none; }
         }
     </style>
 </head>
@@ -1312,15 +1256,15 @@
             <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px;">
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
                     <span style="background: var(--invert-bg); color: var(--invert-ink); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px;">1</span>
-                    <p style="margin:0; font-size: 13px; color: var(--ink); line-height: 1.6;"><b>Client Sync:</b> Fetch existing client profiles and balances directly.</p>
+                    <p style="margin:0; font-size: 13px; color: var(--ink); line-height: 1.6;"><b>Client Sync & Auto-Suggest:</b> Existing client profiles auto-suggest as you type mobile or name.</p>
                 </div>
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
                     <span style="background: var(--invert-bg); color: var(--invert-ink); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px;">2</span>
-                    <p style="margin:0; font-size: 13px; color: var(--ink); line-height: 1.6;"><b>Dynamic Rates:</b> Services auto-fill seamlessly from the master rate list.</p>
+                    <p style="margin:0; font-size: 13px; color: var(--ink); line-height: 1.6;"><b>Safe New Bills (+):</b> Tap the orange <b>+</b> button to start a fresh bill without overwriting old invoices.</p>
                 </div>
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
                     <span style="background: var(--invert-bg); color: var(--invert-ink); width: 24px; height: 24px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; margin-top: 1px;">3</span>
-                    <p style="margin:0; font-size: 13px; color: var(--ink); line-height: 1.6;"><b>Direct Dispatch:</b> Export high-resolution invoices, receipts, and WhatsApp summaries.</p>
+                    <p style="margin:0; font-size: 13px; color: var(--ink); line-height: 1.6;"><b>Direct & Group Dispatch:</b> Share reminders and paid receipts directly or to WhatsApp groups.</p>
                 </div>
             </div>
             <button class="btn-action btn-main" onclick="closeTutorial()">Start Billing</button>
@@ -1328,30 +1272,43 @@
     </div>
 </div>
 
-<!-- Custom Clear Confirmation Modal -->
+<!-- 2-Step PIN-Protected Reset / Clear Modal (PIN: 001618) -->
 <div id="confirmModal" class="modal-overlay" style="display: none;">
     <div class="modal-card">
         <div class="modal-body" style="text-align: center;">
-            <h3 style="margin: 0 0 10px; font-size: 18px; color: var(--ink);">Clear Current Form?</h3>
-            <p style="margin: 0 0 28px; font-size: 13px; color: var(--ink-muted); line-height: 1.6;">This will erase all current client details, services, and saved draft data. Your History &amp; Dashboard will stay safe.</p>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                <button class="btn-action btn-secondary" onclick="closeConfirmModal()">Cancel</button>
-                <button class="btn-action btn-main" onclick="executeClearForm()">Yes, Clear</button>
+            <div id="resetStep1">
+                <h3 style="margin: 0 0 10px; font-size: 18px; color: var(--ink);" id="resetTitle1">Clear Current Form?</h3>
+                <p style="margin: 0 0 24px; font-size: 13px; color: var(--ink-muted); line-height: 1.6;" id="resetDesc1">This is a protected action. Your saved invoice history remains safe, only the current draft will be reset.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <button class="btn-action btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+                    <button class="btn-action btn-orange" onclick="goToResetStep2()">Continue →</button>
+                </div>
+            </div>
+            <div id="resetStep2" style="display: none;">
+                <h3 style="margin: 0 0 8px; font-size: 18px; color: var(--ink);">Enter Security PIN</h3>
+                <p style="margin: 0 0 18px; font-size: 12px; color: var(--ink-muted);">Enter your 6-digit PIN to confirm reset.</p>
+                <input type="password" id="resetPinInput" maxlength="6" placeholder="••••••" style="text-align:center; font-size:24px; letter-spacing:8px; margin-bottom:20px; font-weight:700;" onkeydown="if(event.key==='Enter') verifyAndExecuteReset()">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <button class="btn-action btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+                    <button class="btn-action btn-danger" onclick="verifyAndExecuteReset()">Verify &amp; Reset</button>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- NEW: 2-Step Double Confirmation Modal for Clearing History & Dashboard Data -->
-<div id="clearHistoryConfirmModal" class="modal-overlay" style="display: none;">
+<!-- Mark as Paid Receipt Share Modal (Direct WA + Select Group) -->
+<div id="paidShareModal" class="modal-overlay" style="display: none; z-index: 10002;">
     <div class="modal-card">
-        <div class="modal-body" style="text-align: center;">
-            <h3 id="clearHistTitle" style="margin: 0 0 10px; font-size: 18px; color: var(--ink);">Delete All History &amp; Dashboard Data?</h3>
-            <p id="clearHistDesc" style="margin: 0 0 24px; font-size: 13px; color: var(--ink-muted); line-height: 1.6;">Step 1 of 2: This will permanently remove all saved invoices from both History and the Analytics Dashboard. Consider downloading a JSON backup first.</p>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                <button class="btn-action btn-secondary" onclick="closeClearHistoryModal()">Cancel</button>
-                <button class="btn-action btn-orange" id="clearHistProceedBtn" onclick="proceedClearHistoryStep()">Continue (1/2)</button>
-            </div>
+        <div class="modal-header-black" style="padding: 24px 28px;">
+            <p style="margin:0 0 4px; font-size:10px; color:#FF7A00; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Payment Received</p>
+            <h3 style="margin: 0; font-size: 19px; color: #FFFFFF;">Marked as PAID ✓</h3>
+            <p id="paidShareSubtitle" style="margin: 6px 0 0; font-size: 12px; color: #A1A1AA;">Share payment receipt on WhatsApp</p>
+        </div>
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+            <button class="btn-action btn-main" onclick="shareReceiptFromModal('direct')">Send Directly to Client WhatsApp</button>
+            <button class="btn-action btn-orange" onclick="shareReceiptFromModal('group')">Open WhatsApp &amp; Select Group</button>
+            <button class="btn-action btn-secondary" onclick="closePaidShareModal()">Done (Close)</button>
         </div>
     </div>
 </div>
@@ -1369,14 +1326,14 @@
         <div class="modal-body" style="padding: 20px 24px 24px;">
             <div id="historyList" class="history-list"></div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <button class="btn-action btn-secondary" onclick="clearHistory()">Clear History</button>
+                <button class="btn-action btn-secondary" onclick="requestProtectedReset('history')">Clear History</button>
                 <button class="btn-action btn-main" onclick="closeHistoryModal()">Close</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- NEW: Integrated Analytics Dashboard Modal (Same File, Live Sync) -->
+<!-- Integrated Analytics Dashboard Modal -->
 <input type="file" id="dashImportFile" accept=".json" style="display:none;" onchange="handleDashImportJSON(event)">
 <div id="dashboardModal" class="modal-overlay" style="display: none;">
     <div class="dash-modal-card">
@@ -1436,45 +1393,45 @@
 </div>
 
 <div class="app-container">
-    <!-- Solid Black Editorial Header with InfiniteBB White Logo -->
+    <!-- Solid Black Editorial Header -->
     <div class="header">
         <div class="header-brand">
             <img src="https://i.ibb.co/dsgHCxMY/20261220-082625.png" alt="InfiniteBB" border="0">
             <p class="header-tagline">Envisioning What's Next</p>
         </div>
         <div class="header-btns">
-            <button class="icon-btn" onclick="startNewInvoice()" title="New Invoice">+</button>
+            <button class="icon-btn new-bill-btn" onclick="startNewInvoice()" title="New Invoice (+) — Keeps old invoices safe">+</button>
             <button class="icon-btn" onclick="openDashboardModal()" title="Client Analytics Dashboard">📊</button>
             <button class="icon-btn" onclick="openHistoryModal()" title="Recent Invoices (Last 500)">↺</button>
-            <button class="icon-btn" onclick="clearForm()" title="Clear Form (Alt+C)">✕</button>
+            <button class="icon-btn" onclick="clearForm()" title="Reset Form (PIN Protected)">✕</button>
             <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">◐</button>
         </div>
     </div>
 
     <div class="app-body">
-        <!-- UPDATED: Action Buttons with WhatsApp Group Share, Copy Message & Easy New Invoice -->
-        <div id="afterButtons" style="display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 16px;">
-            <button class="btn-action btn-main" onclick="shareWhatsApp()">Send to WhatsApp</button>
-            <button class="btn-action btn-orange" onclick="shareWhatsAppGroup()">Share to WhatsApp Group</button>
-            <button class="btn-action btn-secondary" onclick="copyWhatsAppMessage()">Copy Message</button>
-            <button class="btn-action btn-secondary" onclick="downloadInvoice()">Save Invoice PNG</button>
-            <button class="btn-action btn-secondary" onclick="downloadReceipt()">Save Receipt PNG</button>
-            <button class="btn-action btn-secondary" onclick="window.print()">Print / Save PDF</button>
-            <button class="btn-action btn-secondary" onclick="startNewInvoice()" style="border-color: var(--brand-orange); color: var(--brand-orange);">+ New Invoice</button>
-        </div>
+        <!-- Step 1: Customer Profile -->
+        <span class="section-label"><span class="step-num">01</span> / Customer Workspace</span>
+        <div class="grid">
+            <div class="input-group">
+                <label>Customer Mobile</label>
+                <div class="mobile-input-wrapper" id="mobileWrapper">
+                    <span class="mobile-prefix">+91</span>
+                    <input type="tel" id="mobile" placeholder="XXXXXXXXXX" maxlength="10" autocomplete="off" oninput="validateMobile(); showClientSuggestions('mobile', this.value)" onfocus="showClientSuggestions('mobile', this.value)">
+                </div>
+                <div id="mobileSuggest" class="suggest-dropdown"></div>
             </div>
             <div style="display: flex; align-items: flex-end;">
                 <button class="btn-sync" onclick="fetchClient()" id="fetchBtn">Sync Client Data</button>
             </div>
         </div>
         <div id="clientDetails"></div>
-        <!-- NEW: Local 30-Day Client Record Summary -->
         <div id="localClientStats"></div>
 
         <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
             <div class="input-group">
                 <label>Customer Full Name</label>
-                <input type="text" id="customer" placeholder="Client or Brand Name" oninput="saveDraft()">
+                <input type="text" id="customer" placeholder="Client or Brand Name" autocomplete="off" oninput="showClientSuggestions('name', this.value); saveDraft()" onfocus="showClientSuggestions('name', this.value)">
+                <div id="nameSuggest" class="suggest-dropdown"></div>
             </div>
             <div class="input-group">
                 <label>Billing Date</label>
@@ -1482,7 +1439,6 @@
             </div>
         </div>
 
-        <!-- Attn. (Contact Person) directly below Customer Name + Optional Manual Invoice No. -->
         <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
             <div class="input-group">
                 <label>Attn. (Contact Person)</label>
@@ -1495,7 +1451,6 @@
             </div>
         </div>
 
-        <!-- Optional Client Email/GSTIN & Due Date for more professional invoices -->
         <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
             <div class="input-group">
                 <label>Client Email / GSTIN (Optional)</label>
@@ -1586,15 +1541,13 @@
             <input type="text" id="customNotes" placeholder="e.g. Expected delivery in 3-5 business days..." oninput="saveDraft()">
         </div>
 
-        <button class="btn-action btn-main" onclick="generateInvoice()" style="height: 58px; font-size: 15px; margin-top: 36px; letter-spacing: 0.5px;">Review & Generate Invoice</button>
+        <button class="btn-action btn-main" onclick="generateInvoice()" style="height: 58px; font-size: 15px; margin-top: 36px; letter-spacing: 0.5px;">Review &amp; Generate Invoice</button>
 
-        <!-- NEW: Invoice Ready Status Indicator -->
         <div id="readyBanner" class="ready-banner">
             <div><span class="ready-dot"></span><b id="readyBannerText">Invoice Ready</b></div>
             <span style="font-size: 11px; color: var(--ink-muted);">High-Res PNG + Message</span>
         </div>
 
-        <!-- UPDATED: Action Buttons with WhatsApp Group Share & Copy Message -->
         <div id="afterButtons" style="display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 16px;">
             <button class="btn-action btn-main" onclick="shareWhatsApp()">Send to WhatsApp</button>
             <button class="btn-action btn-orange" onclick="shareWhatsAppGroup()">Share to WhatsApp Group</button>
@@ -1614,7 +1567,7 @@
 <div class="shortcuts-bar">
     <div class="shortcut-item"><span class="shortcut-key">Alt + N</span> New Service Row</div>
     <div class="shortcut-item"><span class="shortcut-key">Alt + G</span> Generate Invoice</div>
-    <div class="shortcut-item"><span class="shortcut-key">Alt + C</span> Clear Form</div>
+    <div class="shortcut-item"><span class="shortcut-key">Alt + C</span> Protected Reset</div>
 </div>
 
 <script>
@@ -1630,6 +1583,7 @@
     const DRAFT_KEY = "ibb_bill_draft_v2";
     const HISTORY_KEY = "ibb_invoice_history_v1";
     const MAX_HISTORY = 500;
+    const RESET_PIN = "001618";
 
     const inventory = [
         {name:"Classic Poster Design", price:499, gst:18},
@@ -1658,8 +1612,10 @@
     let cachedLogoDataUrl = null;
     let logoPreloadPromise = null;
     let lastGeneratedInvNo = "";
+    let pendingResetType = "form"; // 'form' or 'history'
+    let lastPaidInvoiceObj = null;
 
-    // Safe localStorage wrapper to prevent errors in restricted browsers/WebViews
+    // Safe localStorage wrapper
     const safeStorage = {
         get(key) {
             try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -1672,7 +1628,6 @@
         }
     };
 
-    // Helper: Always returns today's local date in YYYY-MM-DD format
     function getTodayISO() {
         const now = new Date();
         const year = now.getFullYear();
@@ -1681,7 +1636,7 @@
         return `${year}-${month}-${day}`;
     }
 
-    // Build custom invoice number in format B028-DDMMYY when manual number is given
+    // Build invoice number in format B028-DDMMYY when manual number is given
     function buildInvoiceNumber(manualVal, dateISO) {
         const trimmed = (manualVal || "").toString().trim();
         const d = dateISO ? new Date(dateISO + 'T00:00:00') : new Date();
@@ -1701,6 +1656,22 @@
             invNo: "IBB-" + dateStr + "-" + randNum,
             recNo: "REC-" + dateStr + "-" + randNum
         };
+    }
+
+    function getNextAutoInvoiceNum() {
+        const list = getHistory();
+        let maxNum = 0;
+        list.forEach(item => {
+            if (item.manualInvNum) {
+                const n = parseInt(String(item.manualInvNum).replace(/\D/g, ''), 10);
+                if (!isNaN(n) && n > maxNum) maxNum = n;
+            } else if (item.invNo && /^B(\d+)-/i.test(item.invNo)) {
+                const m = item.invNo.match(/^B(\d+)-/i);
+                const n = parseInt(m[1], 10);
+                if (!isNaN(n) && n > maxNum) maxNum = n;
+            }
+        });
+        return maxNum > 0 ? maxNum + 1 : null;
     }
 
     function updateInvoiceNoPreview() {
@@ -1729,23 +1700,139 @@
         }
     }
 
-    function getNextAutoInvoiceNum() {
-        const list = getHistory();
-        let maxNum = 0;
-        list.forEach(item => {
-            if (item.manualInvNum) {
-                const n = parseInt(String(item.manualInvNum).replace(/\D/g, ''), 10);
-                if (!isNaN(n) && n > maxNum) maxNum = n;
-            } else if (item.invNo && /^B(\d+)-/i.test(item.invNo)) {
-                const m = item.invNo.match(/^B(\d+)-/i);
-                const n = parseInt(m[1], 10);
-                if (!isNaN(n) && n > maxNum) maxNum = n;
-            }
-        });
-        return maxNum > 0 ? maxNum + 1 : null;
+    // --- NEW: Start Fresh New Invoice (+) Without Overwriting Any Old Entry ---
+    function startNewInvoice() {
+        isLoadingDraft = true;
+        document.getElementById('customer').value = '';
+        document.getElementById('mobile').value = '';
+        document.getElementById('attnName').value = '';
+        document.getElementById('clientMeta').value = '';
+        document.getElementById('dueDate').value = '';
+        document.getElementById('billDate').value = getTodayISO();
+        document.getElementById('gstEnabled').checked = false;
+        document.getElementById('discount').value = 0;
+        document.getElementById('advAmount').value = 0;
+        document.getElementById('paidAmount').value = 0;
+        document.getElementById('quickPayAmount').value = '';
+        document.getElementById('paymentMode').value = 'Online UPI';
+        document.getElementById('customNotes').value = '';
+        document.getElementById('clientDetails').innerHTML = '';
+        document.getElementById('localClientStats').innerHTML = '';
+        document.getElementById('quickQRContainer').innerHTML = '';
+        document.getElementById('fileListPreview').innerText = 'No designs attached';
+        document.getElementById('mediaPicker').value = '';
+        document.getElementById('mobileWrapper').classList.remove('valid');
+
+        // Auto-assign next sequential invoice number so it never replaces an old one
+        const nextNum = getNextAutoInvoiceNum();
+        document.getElementById('manualInvNum').value = nextNum || '';
+        lastGeneratedInvNo = '';
+
+        const container = document.getElementById('itemsContainer');
+        container.innerHTML = '';
+        addItemRow();
+
+        document.getElementById('readyBanner').style.display = 'none';
+        document.getElementById('afterButtons').style.display = 'none';
+        document.getElementById('invoiceArea').style.display = 'none';
+        document.getElementById('receiptArea').style.display = 'none';
+
+        hideAllSuggestions();
+        updateInvoiceNoPreview();
+        updateCalculations();
+        isLoadingDraft = false;
+        saveDraft();
+
+        showToast(nextNum ? `New Invoice #${nextNum} ready — old bills safe!` : 'New Invoice ready — old bills safe!');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Preload white InfiniteBB logo as a CORS-clean DataURL so html2canvas always prints it in PNG downloads
+    // --- NEW: Client Auto-Suggest from Existing Local History ---
+    function getUniqueClients() {
+        const list = getHistory();
+        const map = {};
+        list.forEach(item => {
+            const cleanMob = (item.mob || '').replace(/\D/g, '');
+            const key = cleanMob || (item.name || '').trim().toLowerCase();
+            if (!key) return;
+            if (!map[key]) {
+                map[key] = {
+                    name: item.name || '',
+                    mob: cleanMob,
+                    attn: item.attn || '',
+                    clientMeta: item.clientMeta || ''
+                };
+            }
+        });
+        return Object.values(map);
+    }
+
+    function showClientSuggestions(type, query) {
+        const mobBox = document.getElementById('mobileSuggest');
+        const nameBox = document.getElementById('nameSuggest');
+        const q = (query || '').trim().toLowerCase();
+        const box = type === 'mobile' ? mobBox : nameBox;
+        const otherBox = type === 'mobile' ? nameBox : mobBox;
+        otherBox.style.display = 'none';
+
+        if (!q || (type === 'mobile' && q.length < 2) || (type === 'name' && q.length < 2)) {
+            box.style.display = 'none';
+            return;
+        }
+
+        const clients = getUniqueClients().filter(c => {
+            if (type === 'mobile') return c.mob.includes(q.replace(/\D/g, ''));
+            return c.name.toLowerCase().includes(q) || c.attn.toLowerCase().includes(q);
+        }).slice(0, 6);
+
+        if (clients.length === 0) {
+            box.style.display = 'none';
+            return;
+        }
+
+        box.innerHTML = clients.map(c => {
+            const safeData = encodeURIComponent(JSON.stringify(c));
+            return `
+                <div class="suggest-item" onclick="selectSuggestedClient('${safeData}')">
+                    <div>
+                        <div class="suggest-main">${c.name || 'Valued Client'}</div>
+                        <div class="suggest-sub">${c.mob ? '+91 ' + c.mob : 'No mobile'}${c.attn ? ' • Attn: ' + c.attn : ''}</div>
+                    </div>
+                    <span style="font-size:10px; font-weight:700; color:var(--brand-orange); text-transform:uppercase;">Fill →</span>
+                </div>
+            `;
+        }).join('');
+        box.style.display = 'block';
+    }
+
+    function selectSuggestedClient(encoded) {
+        try {
+            const c = JSON.parse(decodeURIComponent(encoded));
+            document.getElementById('customer').value = c.name || '';
+            document.getElementById('mobile').value = c.mob || '';
+            document.getElementById('attnName').value = c.attn || '';
+            document.getElementById('clientMeta').value = c.clientMeta || '';
+            hideAllSuggestions();
+            validateMobile();
+            saveDraft();
+            showToast(`Loaded client: ${c.name || c.mob}`);
+        } catch (e) {}
+    }
+
+    function hideAllSuggestions() {
+        const m = document.getElementById('mobileSuggest');
+        const n = document.getElementById('nameSuggest');
+        if (m) m.style.display = 'none';
+        if (n) n.style.display = 'none';
+    }
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.input-group')) {
+            hideAllSuggestions();
+        }
+    });
+
+    // Preload CORS-clean logo for html2canvas exports
     function preloadExportLogo() {
         if (logoPreloadPromise) return logoPreloadPromise;
         const sources = [
@@ -1786,7 +1873,6 @@
         return logoPreloadPromise;
     }
 
-    // Inject CORS-safe logo into html2canvas clone so logo never disappears on download
     function applyLogoForExport(clonedDoc) {
         const logoImgs = clonedDoc.querySelectorAll('.inv-brand-lockup img');
         logoImgs.forEach(img => {
@@ -1809,7 +1895,6 @@
         }
     });
 
-    // Helper to render a single crisp, borderless QR code without duplicate images
     function renderCrispQR(containerId, text, size) {
         const el = document.getElementById(containerId);
         if (!el) return;
@@ -1848,7 +1933,6 @@
         saveDraft();
     }
 
-    // --- NEW: Calculate Last 30 Days Projects & Total Value by Mobile Number from localStorage ---
     function renderLocalClientStats(mobile) {
         const box = document.getElementById('localClientStats');
         if (!box) return;
@@ -1924,105 +2008,107 @@
         safeStorage.set('ibb_theme', next);
     }
 
-    // Custom Modal Confirmation (No native confirm())
+    // --- 2-Step PIN-Protected Reset (PIN: 001618) ---
     function clearForm() {
+        requestProtectedReset('form');
+    }
+
+    function requestProtectedReset(type) {
+        pendingResetType = type;
+        document.getElementById('resetStep1').style.display = 'block';
+        document.getElementById('resetStep2').style.display = 'none';
+        document.getElementById('resetPinInput').value = '';
+
+        if (type === 'history') {
+            document.getElementById('resetTitle1').innerText = 'Clear ALL Invoice History?';
+            document.getElementById('resetDesc1').innerText = 'WARNING: This will permanently delete all saved invoices from this device. Make sure you downloaded a JSON backup first!';
+        } else {
+            document.getElementById('resetTitle1').innerText = 'Reset Current Form?';
+            document.getElementById('resetDesc1').innerText = 'This is protected by your PIN so you never lose data accidentally. Saved invoice history will remain safe.';
+        }
+
         document.getElementById('confirmModal').style.display = 'flex';
+    }
+
+    function goToResetStep2() {
+        document.getElementById('resetStep1').style.display = 'none';
+        document.getElementById('resetStep2').style.display = 'block';
+        setTimeout(() => document.getElementById('resetPinInput').focus(), 100);
     }
 
     function closeConfirmModal() {
         document.getElementById('confirmModal').style.display = 'none';
+        document.getElementById('resetPinInput').value = '';
     }
 
-    function executeClearForm() {
-        safeStorage.remove(DRAFT_KEY);
-        safeStorage.remove('app_bill_draft'); // clean legacy key if present
-        location.reload();
-    }
-
-    // --- NEW: Easy One-Tap New Invoice (Preserves History & Dashboard) ---
-    function startNewInvoice() {
-        safeStorage.remove(DRAFT_KEY);
-        safeStorage.remove('app_bill_draft');
-        lastGeneratedInvNo = "";
-        isLoadingDraft = true;
-
-        document.getElementById('customer').value = "";
-        document.getElementById('mobile').value = "";
-        document.getElementById('attnName').value = "";
-        document.getElementById('clientMeta').value = "";
-        document.getElementById('dueDate').value = "";
-        document.getElementById('manualInvNum').value = "";
-        document.getElementById('billDate').value = getTodayISO();
-        document.getElementById('gstEnabled').checked = false;
-        document.getElementById('discount').value = 0;
-        document.getElementById('advAmount').value = 0;
-        document.getElementById('paidAmount').value = 0;
-        document.getElementById('quickPayAmount').value = "";
-        document.getElementById('customNotes').value = "";
-        document.getElementById('clientDetails').innerHTML = "";
-        document.getElementById('localClientStats').innerHTML = "";
-        document.getElementById('quickQRContainer').innerHTML = "";
-        document.getElementById('fileListPreview').innerText = "No designs attached";
-        document.getElementById('invoiceArea').style.display = "none";
-        document.getElementById('receiptArea').style.display = "none";
-        document.getElementById('afterButtons').style.display = "none";
-        document.getElementById('readyBanner').style.display = "none";
-
-        const container = document.getElementById('itemsContainer');
-        container.innerHTML = "";
-        addItemRow();
-
-        validateMobile();
-        updateInvoiceNoPreview();
-        updateCalculations();
-        isLoadingDraft = false;
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast("Ready for new invoice!");
+    function verifyAndExecuteReset() {
+        const entered = document.getElementById('resetPinInput').value.trim();
+        if (entered !== RESET_PIN) {
+            showToast('Incorrect PIN! Reset cancelled.');
+            document.getElementById('resetPinInput').value = '';
+            return;
+        }
+        closeConfirmModal();
+        if (pendingResetType === 'history') {
+            safeStorage.remove(HISTORY_KEY);
+            openHistoryModal();
+            renderLocalClientStats(document.getElementById('mobile').value);
+            showToast('All invoice history cleared.');
+        } else {
+            safeStorage.remove(DRAFT_KEY);
+            safeStorage.remove('app_bill_draft');
+            location.reload();
+        }
     }
 
     // --- Recent 500 Invoices History Functions ---
-    let clearHistoryStep = 0;
-
-    function clearHistory() {
-        clearHistoryStep = 1;
-        document.getElementById('clearHistTitle').innerText = 'Delete All History & Dashboard Data?';
-        document.getElementById('clearHistDesc').innerText = 'Step 1 of 2: This will permanently remove all saved invoices from both History and the Analytics Dashboard. Consider downloading a JSON backup first.';
-        document.getElementById('clearHistProceedBtn').innerText = 'Continue (1/2)';
-        document.getElementById('clearHistoryConfirmModal').style.display = 'flex';
+    function getHistory() {
+        try {
+            const raw = safeStorage.get(HISTORY_KEY);
+            const arr = raw ? JSON.parse(raw) : [];
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+            return [];
+        }
     }
 
-    function proceedClearHistoryStep() {
-        if (clearHistoryStep === 1) {
-            clearHistoryStep = 2;
-            document.getElementById('clearHistTitle').innerText = 'Are You 100% Sure?';
-            document.getElementById('clearHistDesc').innerText = 'Step 2 of 2: Final confirmation. Once deleted, your saved invoices and 30-day analytics cannot be recovered without a JSON backup.';
-            document.getElementById('clearHistProceedBtn').innerText = 'Yes, Delete Forever';
-            return;
+    function saveToHistory(entry) {
+        let list = getHistory();
+        list = list.filter(item => item.invNo !== entry.invNo);
+        list.unshift(entry);
+        if (list.length > MAX_HISTORY) {
+            list = list.slice(0, MAX_HISTORY);
         }
-        safeStorage.remove(HISTORY_KEY);
-        closeClearHistoryModal();
-        openHistoryModal();
-        renderLocalClientStats(document.getElementById('mobile').value);
-        if (document.getElementById('dashboardModal').style.display === 'flex') {
-            renderDashboard();
-        }
-        showToast("Invoice history & dashboard data cleared");
+        safeStorage.set(HISTORY_KEY, JSON.stringify(list));
     }
 
-    function closeClearHistoryModal() {
-        clearHistoryStep = 0;
-        document.getElementById('clearHistoryConfirmModal').style.display = 'none';
+    function openHistoryModal() {
+        const modal = document.getElementById('historyModal');
+        const listEl = document.getElementById('historyList');
+        const list = getHistory();
+
+        if (list.length === 0) {
+            listEl.innerHTML = `<div style="text-align:center; padding:32px 16px; color:var(--ink-muted); font-size:13px;">No saved invoices yet.<br>Generate an invoice and it will appear here automatically.</div>`;
+        } else {
+            listEl.innerHTML = list.map((item, idx) => `
+                <div class="history-item" onclick="loadFromHistory(${idx})">
+                    <div class="history-item-meta">
+                        <span class="history-inv-no">#${item.invNo}</span>
+                        <span class="history-client">${item.name || 'Valued Client'}${item.attn ? ' • Attn: ' + item.attn : ''}</span>
+                        <span class="history-sub">${item.displayDate || ''} • ${item.items ? item.items.length : 0} item(s)</span>
+                    </div>
+                    <div class="history-right">
+                        <div class="history-amt">₹${Number(item.finalNet || 0).toLocaleString()}</div>
+                        <span class="history-status ${item.balance <= 0 ? 'paid' : 'due'}">${item.balance <= 0 ? 'PAID' : 'DUE'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        modal.style.display = 'flex';
     }
 
     function closeHistoryModal() {
         document.getElementById('historyModal').style.display = 'none';
-    }
-
-    function clearHistory() {
-        safeStorage.remove(HISTORY_KEY);
-        openHistoryModal();
-        showToast("Invoice history cleared");
     }
 
     function loadFromHistory(index) {
@@ -2064,7 +2150,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- NEW: Integrated Analytics Dashboard Logic (Same File) ---
+    // --- Integrated Analytics Dashboard Logic ---
     let dashCurrentTab = 'clients';
 
     function openDashboardModal() {
@@ -2194,9 +2280,10 @@
                         ${list.map(inv => {
                             const safeInv = String(inv.invNo || '').replace(/'/g, "\\'");
                             const isDue = Number(inv.balance || 0) > 0;
-                            const actions = isDue
-                                ? `<button class="dash-act-btn remind-btn" onclick="sendDueReminder('${safeInv}')">Remind</button><button class="dash-act-btn paid-btn" onclick="markInvoicePaid('${safeInv}')">Mark Paid</button>`
-                                : `<span style="font-size:10px; color:var(--ink-muted);">—</span>`;
+                            const dueBtns = isDue
+                                ? `<button class="dash-act-btn remind-btn" onclick="sendDueReminder('${safeInv}', 'direct')" title="Direct WhatsApp">Remind WA</button><button class="dash-act-btn group-btn" onclick="sendDueReminder('${safeInv}', 'group')" title="Open WhatsApp to select group">Remind Group</button><button class="dash-act-btn paid-btn" onclick="markInvoicePaid('${safeInv}')">Mark Paid</button>`
+                                : `<button class="dash-act-btn remind-btn" onclick="openPaidReceiptModal('${safeInv}')">Share Receipt</button>`;
+                            const delBtn = `<button class="dash-act-btn del-btn" onclick="deleteSingleInvoice('${safeInv}')" title="Delete this invoice">Del</button>`;
                             return `
                             <tr>
                                 <td style="color:var(--brand-orange); font-weight:700;">#${inv.invNo || ''}</td>
@@ -2205,13 +2292,22 @@
                                 <td>${inv.mob || '—'}</td>
                                 <td><b>₹${Number(inv.finalNet || 0).toLocaleString()}</b></td>
                                 <td>${!isDue ? `<span class="history-status paid">PAID</span>` : `<span class="history-status due">DUE ₹${Number(inv.balance).toLocaleString()}</span>`}</td>
-                                <td>${actions}</td>
+                                <td>${dueBtns}${delBtn}</td>
                             </tr>`;
                         }).join('')}
                     </tbody>
                 </table>
             `;
         }
+    }
+
+    function deleteSingleInvoice(invNo) {
+        let list = getHistory();
+        list = list.filter(item => item.invNo !== invNo);
+        safeStorage.set(HISTORY_KEY, JSON.stringify(list));
+        renderDashboard();
+        renderLocalClientStats(document.getElementById('mobile').value);
+        showToast(`Deleted Invoice #${invNo}`);
     }
 
     function markInvoicePaid(invNo) {
@@ -2224,14 +2320,59 @@
         renderDashboard();
         renderLocalClientStats(document.getElementById('mobile').value);
         showToast(`Invoice #${invNo} marked as PAID`);
+
+        // Open Receipt Share Modal with Direct & Group buttons
+        openPaidReceiptModal(invNo);
     }
 
-    function sendDueReminder(invNo) {
+    function openPaidReceiptModal(invNo) {
         const list = getHistory();
         const inv = list.find(item => item.invNo === invNo);
         if (!inv) return;
-        const cleanMob = String(inv.mob || '').replace(/\D/g, '');
-        if (cleanMob.length < 10) return showToast('Valid mobile number not found');
+        lastPaidInvoiceObj = inv;
+        document.getElementById('paidShareSubtitle').innerText = `Invoice #${inv.invNo} • ₹${Number(inv.finalNet || 0).toLocaleString()} (${inv.name || 'Valued Client'})`;
+        document.getElementById('paidShareModal').style.display = 'flex';
+    }
+
+    function closePaidShareModal() {
+        document.getElementById('paidShareModal').style.display = 'none';
+    }
+
+    function buildPaidReceiptMessage(inv) {
+        let msg = `✅ *${BRAND_NAME.toUpperCase()} — PAYMENT RECEIPT*\n`;
+        msg += `_${BRAND_TAGLINE}_\n`;
+        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `Hello *${inv.name || 'Valued Client'}*,\n`;
+        if (inv.attn) msg += `Attn: *${inv.attn}*\n`;
+        msg += `We have received your payment! Thank you for trusting *${BRAND_NAME}*.\n\n`;
+        msg += `🧾 *Invoice #:* ${inv.invNo}\n`;
+        msg += `📅 *Date:* ${inv.displayDate || inv.billDate || ''}\n`;
+        msg += `💰 *Amount Received:* ₹${Number(inv.finalNet || 0).toLocaleString()}\n`;
+        msg += `💳 *Channel:* ${inv.mode || 'Online UPI'}\n`;
+        msg += `📌 *Status:* FULLY PAID (Account Settled)\n`;
+        msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `Warm regards,\n*Team ${BRAND_NAME}*\n`;
+        msg += `📞 ${BRAND_PHONE} | ${BRAND_EMAIL}`;
+        return msg;
+    }
+
+    function shareReceiptFromModal(target) {
+        if (!lastPaidInvoiceObj) return;
+        const msg = buildPaidReceiptMessage(lastPaidInvoiceObj);
+        const cleanMob = String(lastPaidInvoiceObj.mob || '').replace(/\D/g, '');
+        if (target === 'direct') {
+            if (cleanMob.length < 10) return showToast('Valid mobile number not found — use Select Group button');
+            window.open(`https://wa.me/91${cleanMob}?text=${encodeURIComponent(msg)}`);
+        } else {
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+        }
+        closePaidShareModal();
+    }
+
+    function sendDueReminder(invNo, target = 'direct') {
+        const list = getHistory();
+        const inv = list.find(item => item.invNo === invNo);
+        if (!inv) return;
         const due = Number(inv.balance || 0);
         const upiLink = `upi://pay?pa=${UPI_ID}&pn=${BRAND_NAME}&am=${due.toFixed(2)}&cu=INR`;
         let msg = `Hello *${inv.name || 'Valued Client'}*,\n`;
@@ -2240,6 +2381,13 @@
         msg += `• Pending Balance: *₹${due.toLocaleString()}*\n\n`;
         msg += `Pay quickly via UPI:\n${upiLink}\n`;
         msg += `UPI ID: \`${UPI_ID}\`\n\nThank you!\n*Team ${BRAND_NAME}*`;
+
+        if (target === 'group') {
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+            return;
+        }
+        const cleanMob = String(inv.mob || '').replace(/\D/g, '');
+        if (cleanMob.length < 10) return showToast('Valid mobile number not found');
         window.open(`https://wa.me/91${cleanMob}?text=${encodeURIComponent(msg)}`);
     }
 
@@ -2304,7 +2452,6 @@
         }
         document.body.setAttribute('data-theme', safeStorage.get('ibb_theme') || 'light');
 
-        // Always initialize Billing Date to TODAY's date on every load/refresh
         document.getElementById('billDate').value = getTodayISO();
 
         const dl = document.getElementById('itemsData');
@@ -2431,6 +2578,7 @@
         const advReq = parseFloat(document.getElementById('advAmount').value) || 0;
         const balance = Math.max(0, calc.finalNet - paid);
         const status = balance <= 0 ? "PAID" : "DUE";
+        const gstEnabled = document.getElementById('gstEnabled').checked;
 
         const billDateISO = document.getElementById('billDate').value;
         const manualInvNum = document.getElementById('manualInvNum').value.trim();
@@ -2488,7 +2636,6 @@
             }
         });
 
-        // Clean Borderless QR Code Display Logic for Invoice
         let qrSectionHtml = '';
         if (balance <= 0) {
             qrSectionHtml = `<div style="background:#000000; color:#FFFFFF; padding:24px; border-radius:8px; text-align:center; border-top:3px solid #FF7A00;">
@@ -2526,13 +2673,22 @@
                 </div>`;
         }
 
+        const taxRowHtml = gstEnabled
+            ? `<div style="display:flex; justify-content:space-between; margin-bottom:11px; font-size:12px; color:#52525B;">
+                   <span>Tax (GST 18%)</span><span style="font-weight:700; color:#000000;">₹${calc.totalTax.toLocaleString()}</span>
+               </div>`
+            : '';
+
         const paidRowHtml = paid > 0
             ? `<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#52525B;">
                    <span>Amount Paid</span><span style="font-weight:700; color:#000000;">-₹${paid.toLocaleString()}</span>
                </div>`
             : '';
 
-        // Shared InfiniteBB Footer HTML
+        // Fixed Receipt Calculation Bug: Show actual received amount instead of always finalNet
+        const actualReceived = Math.min(paid > 0 ? paid : (balance <= 0 ? calc.finalNet : 0), calc.finalNet);
+        const receiptBadgeText = balance <= 0 ? '✓ RECEIVED' : (actualReceived > 0 ? 'PART RECEIVED' : 'PAYMENT DUE');
+
         const sharedFooterHtml = `
             <div class="inv-footer-area">
                 <div>
@@ -2551,7 +2707,7 @@
                 </div>
             </div>`;
 
-        // Invoice Card (3:4 / 1080x1440 Portrait Ratio)
+        // Invoice Card
         const area = document.getElementById('invoiceArea');
         area.style.display = 'block';
         area.innerHTML = `
@@ -2615,9 +2771,7 @@
                                         <div style="display:flex; justify-content:space-between; margin-bottom:11px; font-size:12px; color:#52525B;">
                                             <span>Subtotal</span><span style="font-weight:700; color:#000000;">₹${calc.subtotal.toLocaleString()}</span>
                                         </div>
-                                        <div style="display:flex; justify-content:space-between; margin-bottom:11px; font-size:12px; color:#52525B;">
-                                            <span>Tax (GST 18%)</span><span style="font-weight:700; color:#000000;">₹${calc.totalTax.toLocaleString()}</span>
-                                        </div>
+                                        ${taxRowHtml}
                                         <div style="display:flex; justify-content:space-between; margin-bottom:11px; font-size:12px; color:#52525B;">
                                             <span>Global Discount</span><span style="font-weight:700; color:#000000;">-₹${calc.disc.toLocaleString()}</span>
                                         </div>
@@ -2648,7 +2802,7 @@
                 ${sharedFooterHtml}
             </div>`;
 
-        // Payment Receipt Card (3:4 / 1080x1440 Portrait Ratio)
+        // Payment Receipt Card (Uses actualReceived instead of always finalNet)
         const receiptArea = document.getElementById('receiptArea');
         receiptArea.style.display = 'block';
         receiptArea.innerHTML = `
@@ -2661,7 +2815,7 @@
                     <div style="text-align:right; display:flex; flex-direction:column; justify-content:center; align-items:flex-end;">
                         <p style="margin:0 0 4px; font-size:10px; font-weight:700; color:#A1A1AA; text-transform:uppercase; letter-spacing:2.5px;">Payment Receipt</p>
                         <p style="margin:0 0 12px; font-size:21px; font-weight:700; color:#FFFFFF; letter-spacing:0.5px;">#${recNo}</p>
-                        <div><span class="inv-badge badge-paid">✓ RECEIVED</span></div>
+                        <div><span class="inv-badge ${balance <= 0 ? 'badge-paid' : 'badge-due'}">${receiptBadgeText}</span></div>
                     </div>
                 </div>
 
@@ -2705,18 +2859,21 @@
                             <div style="width:46%;">
                                 <div style="background:#FAFAFA; padding:24px; border-radius:8px; border:1px solid #E4E4E7; border-left:3px solid #FF7A00;">
                                     <p style="margin:0 0 6px; font-weight:700; font-size:10px; color:#FF7A00; text-transform:uppercase; letter-spacing:1.8px;">Payment Verification</p>
-                                    <p style="margin:0 0 6px; font-weight:700; font-size:16px; color:#000000;">Settled via ${paymentMode}</p>
+                                    <p style="margin:0 0 6px; font-weight:700; font-size:16px; color:#000000;">${balance <= 0 ? 'Settled' : 'Received'} via ${paymentMode}</p>
                                     <p style="margin:0; font-size:11px; color:#52525B;">Invoice Ref: <b style="color:#000000;">#${invNo}</b></p>
                                 </div>
                             </div>
                             <div style="width:48%;">
                                 <div style="background:#000000; padding:26px; border-radius:8px; color:#FFFFFF; border-top:3px solid #FF7A00;">
-                                    <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size:12px; color:#A1A1AA;">
+                                    <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#A1A1AA;">
                                         <span>Invoice Total</span><span style="color:#FFFFFF; font-weight:700;">₹${calc.finalNet.toLocaleString()}</span>
                                     </div>
+                                    ${balance > 0 ? `<div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size:12px; color:#FF7A00;">
+                                        <span>Balance Remaining</span><span style="font-weight:700;">₹${balance.toLocaleString()}</span>
+                                    </div>` : ''}
                                     <div style="border-top:1px solid #333333; padding-top:18px; display:flex; justify-content:space-between; align-items:center;">
                                         <span style="font-weight:700; font-size:10px; text-transform:uppercase; color:#FF7A00; letter-spacing:1.8px;">Amount Received</span>
-                                        <span style="font-weight:700; font-size:28px; color:#FFFFFF; letter-spacing:-0.5px;">₹${calc.finalNet.toLocaleString()}</span>
+                                        <span style="font-weight:700; font-size:28px; color:#FFFFFF; letter-spacing:-0.5px;">₹${actualReceived.toLocaleString()}</span>
                                     </div>
                                 </div>
                             </div>
@@ -2736,7 +2893,6 @@
                 ${sharedFooterHtml}
             </div>`;
 
-        // Render Clean Borderless QR Codes
         if (balance > 0) {
             if (advReq > 0 && paid === 0) {
                 let remBalance = Math.max(0, calc.finalNet - advReq);
@@ -2747,7 +2903,7 @@
             }
         }
 
-        // Save to Last 25 Invoices History in localStorage
+        // Save to Last 500 Invoices History in localStorage
         saveToHistory({
             invNo,
             recNo,
@@ -2759,7 +2915,7 @@
             attn: attnName,
             clientMeta,
             mob: mobile,
-            gstEnabled: document.getElementById('gstEnabled').checked,
+            gstEnabled,
             discount: document.getElementById('discount').value,
             advAmt: document.getElementById('advAmount').value,
             paidAmount: document.getElementById('paidAmount').value,
@@ -2771,10 +2927,8 @@
             balance
         });
 
-        // Refresh Last 30 Days local summary immediately after saving
         renderLocalClientStats(mobile);
 
-        // Show Ready Status Banner
         const readyBanner = document.getElementById('readyBanner');
         const readyText = document.getElementById('readyBannerText');
         if (readyBanner && readyText) {
@@ -2786,7 +2940,6 @@
         area.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // --- NEW: Build WhatsApp formatted message (reused by Send, Group Share & Copy) ---
     function buildWhatsAppMessage() {
         const name = document.getElementById('customer').value || "Valued Client";
         const attnName = document.getElementById('attnName').value.trim();
@@ -2866,7 +3019,6 @@
         return { msg, mobile };
     }
 
-    // --- NEW: Capture Invoice (NOT Receipt) as PNG File for WhatsApp Sharing ---
     async function renderInvoiceImageFile() {
         const node = document.getElementById("captureNode");
         if (!node) return null;
@@ -2897,7 +3049,6 @@
         });
     }
 
-    // --- UPDATED: Send to WhatsApp (Tries to attach Invoice PNG + Message together, safely falls back) ---
     async function shareWhatsApp() {
         const { msg, mobile } = buildWhatsAppMessage();
         if (mobile.length < 10) return showToast("Invalid phone number");
@@ -2914,7 +3065,6 @@
                 showToast("Invoice & message shared!");
                 return;
             }
-            // Fallback for browsers where direct file share isn't available: download Invoice PNG + open WhatsApp chat
             if (imgData && imgData.dataUrl) {
                 const a = document.createElement("a");
                 a.download = imgData.file.name;
@@ -2924,12 +3074,11 @@
             showToast("Invoice saved! Attach & send in WhatsApp");
             window.open(`https://wa.me/91${mobile}?text=${encodeURIComponent(msg)}`);
         } catch (err) {
-            if (err && err.name === 'AbortError') return; // User closed share sheet
+            if (err && err.name === 'AbortError') return;
             window.open(`https://wa.me/91${mobile}?text=${encodeURIComponent(msg)}`);
         }
     }
 
-    // --- NEW: Share to WhatsApp Group / Pick Contact (No phone number required!) ---
     async function shareWhatsAppGroup() {
         const node = document.getElementById("captureNode");
         if (!node) return showToast("Please generate invoice first");
@@ -2948,7 +3097,6 @@
                 showToast("Invoice & message shared!");
                 return;
             }
-            // Fallback: Download Invoice PNG + Open WhatsApp Group Picker with prefilled message
             if (imgData && imgData.dataUrl) {
                 const a = document.createElement("a");
                 a.download = imgData.file.name;
@@ -2963,7 +3111,6 @@
         }
     }
 
-    // --- NEW: One-tap Copy WhatsApp Message ---
     function copyWhatsAppMessage() {
         const { msg } = buildWhatsAppMessage();
         try {
@@ -3044,7 +3191,6 @@
         });
     }
 
-    // Local Storage saves draft data WITHOUT locking the old date.
     function saveDraft() {
         if (isLoadingDraft) return;
         clearTimeout(autoSaveTimeout);
@@ -3101,8 +3247,6 @@
             document.getElementById('dueDate').value = (d.savedDate === getTodayISO()) ? (d.dueDate || "") : "";
             document.getElementById('manualInvNum').value = d.manualInvNum || "";
             document.getElementById('mobile').value = d.mob || "";
-
-            // Always keep billing date fresh to today's date (never stuck on an old saved date)
             document.getElementById('billDate').value = getTodayISO();
 
             if (typeof d.gstEnabled === 'boolean') document.getElementById('gstEnabled').checked = d.gstEnabled;
