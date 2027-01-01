@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1255,6 +1255,21 @@
             letter-spacing: 1.3px;
         }
         .dash-table tbody tr:hover { background: var(--surface-alt); }
+        .dash-act-btn {
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 4px;
+            white-space: nowrap;
+        }
+        .dash-act-btn:hover { border-color: var(--brand-orange); color: var(--brand-orange); }
+        .dash-act-btn.paid-btn { background: rgba(22, 163, 74, 0.12); color: #16a34a; border-color: rgba(22, 163, 74, 0.3); }
+        .dash-act-btn.remind-btn { background: var(--brand-orange-soft); color: var(--brand-orange); border-color: rgba(255, 122, 0, 0.35); }
         @media (max-width: 768px) {
             .dash-stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
@@ -1318,10 +1333,24 @@
     <div class="modal-card">
         <div class="modal-body" style="text-align: center;">
             <h3 style="margin: 0 0 10px; font-size: 18px; color: var(--ink);">Clear Current Form?</h3>
-            <p style="margin: 0 0 28px; font-size: 13px; color: var(--ink-muted); line-height: 1.6;">This will erase all current client details, services, and saved draft data.</p>
+            <p style="margin: 0 0 28px; font-size: 13px; color: var(--ink-muted); line-height: 1.6;">This will erase all current client details, services, and saved draft data. Your History &amp; Dashboard will stay safe.</p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                 <button class="btn-action btn-secondary" onclick="closeConfirmModal()">Cancel</button>
                 <button class="btn-action btn-main" onclick="executeClearForm()">Yes, Clear</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NEW: 2-Step Double Confirmation Modal for Clearing History & Dashboard Data -->
+<div id="clearHistoryConfirmModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+        <div class="modal-body" style="text-align: center;">
+            <h3 id="clearHistTitle" style="margin: 0 0 10px; font-size: 18px; color: var(--ink);">Delete All History &amp; Dashboard Data?</h3>
+            <p id="clearHistDesc" style="margin: 0 0 24px; font-size: 13px; color: var(--ink-muted); line-height: 1.6;">Step 1 of 2: This will permanently remove all saved invoices from both History and the Analytics Dashboard. Consider downloading a JSON backup first.</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <button class="btn-action btn-secondary" onclick="closeClearHistoryModal()">Cancel</button>
+                <button class="btn-action btn-orange" id="clearHistProceedBtn" onclick="proceedClearHistoryStep()">Continue (1/2)</button>
             </div>
         </div>
     </div>
@@ -1414,6 +1443,7 @@
             <p class="header-tagline">Envisioning What's Next</p>
         </div>
         <div class="header-btns">
+            <button class="icon-btn" onclick="startNewInvoice()" title="New Invoice">+</button>
             <button class="icon-btn" onclick="openDashboardModal()" title="Client Analytics Dashboard">📊</button>
             <button class="icon-btn" onclick="openHistoryModal()" title="Recent Invoices (Last 500)">↺</button>
             <button class="icon-btn" onclick="clearForm()" title="Clear Form (Alt+C)">✕</button>
@@ -1422,15 +1452,16 @@
     </div>
 
     <div class="app-body">
-        <!-- Step 1: Customer Profile -->
-        <span class="section-label"><span class="step-num">01</span> / Customer Workspace</span>
-        <div class="grid">
-            <div class="input-group">
-                <label>Customer Mobile</label>
-                <div class="mobile-input-wrapper" id="mobileWrapper">
-                    <span class="mobile-prefix">+91</span>
-                    <input type="tel" id="mobile" placeholder="XXXXXXXXXX" maxlength="10" oninput="validateMobile()">
-                </div>
+        <!-- UPDATED: Action Buttons with WhatsApp Group Share, Copy Message & Easy New Invoice -->
+        <div id="afterButtons" style="display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 16px;">
+            <button class="btn-action btn-main" onclick="shareWhatsApp()">Send to WhatsApp</button>
+            <button class="btn-action btn-orange" onclick="shareWhatsAppGroup()">Share to WhatsApp Group</button>
+            <button class="btn-action btn-secondary" onclick="copyWhatsAppMessage()">Copy Message</button>
+            <button class="btn-action btn-secondary" onclick="downloadInvoice()">Save Invoice PNG</button>
+            <button class="btn-action btn-secondary" onclick="downloadReceipt()">Save Receipt PNG</button>
+            <button class="btn-action btn-secondary" onclick="window.print()">Print / Save PDF</button>
+            <button class="btn-action btn-secondary" onclick="startNewInvoice()" style="border-color: var(--brand-orange); color: var(--brand-orange);">+ New Invoice</button>
+        </div>
             </div>
             <div style="display: flex; align-items: flex-end;">
                 <button class="btn-sync" onclick="fetchClient()" id="fetchBtn">Sync Client Data</button>
@@ -1679,9 +1710,39 @@
         const dateISO = document.getElementById('billDate').value;
         if (val) {
             el.innerText = `Format: ${buildInvoiceNumber(val, dateISO).invNo}`;
+            el.style.cursor = 'default';
+            el.onclick = null;
         } else {
-            el.innerText = '';
+            const nextNum = getNextAutoInvoiceNum();
+            if (nextNum) {
+                el.innerText = `Next suggested: #${nextNum} (tap to fill)`;
+                el.style.cursor = 'pointer';
+                el.onclick = () => {
+                    document.getElementById('manualInvNum').value = nextNum;
+                    updateInvoiceNoPreview();
+                    saveDraft();
+                };
+            } else {
+                el.innerText = '';
+                el.onclick = null;
+            }
         }
+    }
+
+    function getNextAutoInvoiceNum() {
+        const list = getHistory();
+        let maxNum = 0;
+        list.forEach(item => {
+            if (item.manualInvNum) {
+                const n = parseInt(String(item.manualInvNum).replace(/\D/g, ''), 10);
+                if (!isNaN(n) && n > maxNum) maxNum = n;
+            } else if (item.invNo && /^B(\d+)-/i.test(item.invNo)) {
+                const m = item.invNo.match(/^B(\d+)-/i);
+                const n = parseInt(m[1], 10);
+                if (!isNaN(n) && n > maxNum) maxNum = n;
+            }
+        });
+        return maxNum > 0 ? maxNum + 1 : null;
     }
 
     // Preload white InfiniteBB logo as a CORS-clean DataURL so html2canvas always prints it in PNG downloads
@@ -1878,50 +1939,80 @@
         location.reload();
     }
 
-    // --- Recent 25 Invoices History Functions ---
-    function getHistory() {
-        try {
-            const raw = safeStorage.get(HISTORY_KEY);
-            const arr = raw ? JSON.parse(raw) : [];
-            return Array.isArray(arr) ? arr : [];
-        } catch (e) {
-            return [];
-        }
+    // --- NEW: Easy One-Tap New Invoice (Preserves History & Dashboard) ---
+    function startNewInvoice() {
+        safeStorage.remove(DRAFT_KEY);
+        safeStorage.remove('app_bill_draft');
+        lastGeneratedInvNo = "";
+        isLoadingDraft = true;
+
+        document.getElementById('customer').value = "";
+        document.getElementById('mobile').value = "";
+        document.getElementById('attnName').value = "";
+        document.getElementById('clientMeta').value = "";
+        document.getElementById('dueDate').value = "";
+        document.getElementById('manualInvNum').value = "";
+        document.getElementById('billDate').value = getTodayISO();
+        document.getElementById('gstEnabled').checked = false;
+        document.getElementById('discount').value = 0;
+        document.getElementById('advAmount').value = 0;
+        document.getElementById('paidAmount').value = 0;
+        document.getElementById('quickPayAmount').value = "";
+        document.getElementById('customNotes').value = "";
+        document.getElementById('clientDetails').innerHTML = "";
+        document.getElementById('localClientStats').innerHTML = "";
+        document.getElementById('quickQRContainer').innerHTML = "";
+        document.getElementById('fileListPreview').innerText = "No designs attached";
+        document.getElementById('invoiceArea').style.display = "none";
+        document.getElementById('receiptArea').style.display = "none";
+        document.getElementById('afterButtons').style.display = "none";
+        document.getElementById('readyBanner').style.display = "none";
+
+        const container = document.getElementById('itemsContainer');
+        container.innerHTML = "";
+        addItemRow();
+
+        validateMobile();
+        updateInvoiceNoPreview();
+        updateCalculations();
+        isLoadingDraft = false;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast("Ready for new invoice!");
     }
 
-    function saveToHistory(entry) {
-        let list = getHistory();
-        list = list.filter(item => item.invNo !== entry.invNo);
-        list.unshift(entry);
-        if (list.length > MAX_HISTORY) {
-            list = list.slice(0, MAX_HISTORY);
-        }
-        safeStorage.set(HISTORY_KEY, JSON.stringify(list));
+    // --- Recent 500 Invoices History Functions ---
+    let clearHistoryStep = 0;
+
+    function clearHistory() {
+        clearHistoryStep = 1;
+        document.getElementById('clearHistTitle').innerText = 'Delete All History & Dashboard Data?';
+        document.getElementById('clearHistDesc').innerText = 'Step 1 of 2: This will permanently remove all saved invoices from both History and the Analytics Dashboard. Consider downloading a JSON backup first.';
+        document.getElementById('clearHistProceedBtn').innerText = 'Continue (1/2)';
+        document.getElementById('clearHistoryConfirmModal').style.display = 'flex';
     }
 
-    function openHistoryModal() {
-        const modal = document.getElementById('historyModal');
-        const listEl = document.getElementById('historyList');
-        const list = getHistory();
-
-        if (list.length === 0) {
-            listEl.innerHTML = `<div style="text-align:center; padding:32px 16px; color:var(--ink-muted); font-size:13px;">No saved invoices yet.<br>Generate an invoice and it will appear here automatically.</div>`;
-        } else {
-            listEl.innerHTML = list.map((item, idx) => `
-                <div class="history-item" onclick="loadFromHistory(${idx})">
-                    <div class="history-item-meta">
-                        <span class="history-inv-no">#${item.invNo}</span>
-                        <span class="history-client">${item.name || 'Valued Client'}${item.attn ? ' • Attn: ' + item.attn : ''}</span>
-                        <span class="history-sub">${item.displayDate || ''} • ${item.items ? item.items.length : 0} item(s)</span>
-                    </div>
-                    <div class="history-right">
-                        <div class="history-amt">₹${Number(item.finalNet || 0).toLocaleString()}</div>
-                        <span class="history-status ${item.balance <= 0 ? 'paid' : 'due'}">${item.balance <= 0 ? 'PAID' : 'DUE'}</span>
-                    </div>
-                </div>
-            `).join('');
+    function proceedClearHistoryStep() {
+        if (clearHistoryStep === 1) {
+            clearHistoryStep = 2;
+            document.getElementById('clearHistTitle').innerText = 'Are You 100% Sure?';
+            document.getElementById('clearHistDesc').innerText = 'Step 2 of 2: Final confirmation. Once deleted, your saved invoices and 30-day analytics cannot be recovered without a JSON backup.';
+            document.getElementById('clearHistProceedBtn').innerText = 'Yes, Delete Forever';
+            return;
         }
-        modal.style.display = 'flex';
+        safeStorage.remove(HISTORY_KEY);
+        closeClearHistoryModal();
+        openHistoryModal();
+        renderLocalClientStats(document.getElementById('mobile').value);
+        if (document.getElementById('dashboardModal').style.display === 'flex') {
+            renderDashboard();
+        }
+        showToast("Invoice history & dashboard data cleared");
+    }
+
+    function closeClearHistoryModal() {
+        clearHistoryStep = 0;
+        document.getElementById('clearHistoryConfirmModal').style.display = 'none';
     }
 
     function closeHistoryModal() {
@@ -2096,23 +2187,60 @@
                             <th>Mobile</th>
                             <th>Total</th>
                             <th>Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                        ${list.map(inv => `
+                        ${list.map(inv => {
+                            const safeInv = String(inv.invNo || '').replace(/'/g, "\\'");
+                            const isDue = Number(inv.balance || 0) > 0;
+                            const actions = isDue
+                                ? `<button class="dash-act-btn remind-btn" onclick="sendDueReminder('${safeInv}')">Remind</button><button class="dash-act-btn paid-btn" onclick="markInvoicePaid('${safeInv}')">Mark Paid</button>`
+                                : `<span style="font-size:10px; color:var(--ink-muted);">—</span>`;
+                            return `
                             <tr>
                                 <td style="color:var(--brand-orange); font-weight:700;">#${inv.invNo || ''}</td>
                                 <td>${inv.displayDate || inv.billDate || '—'}</td>
                                 <td><b>${inv.name || 'Valued Client'}</b></td>
                                 <td>${inv.mob || '—'}</td>
                                 <td><b>₹${Number(inv.finalNet || 0).toLocaleString()}</b></td>
-                                <td>${Number(inv.balance || 0) <= 0 ? `<span class="history-status paid">PAID</span>` : `<span class="history-status due">DUE ₹${Number(inv.balance).toLocaleString()}</span>`}</td>
-                            </tr>
-                        `).join('')}
+                                <td>${!isDue ? `<span class="history-status paid">PAID</span>` : `<span class="history-status due">DUE ₹${Number(inv.balance).toLocaleString()}</span>`}</td>
+                                <td>${actions}</td>
+                            </tr>`;
+                        }).join('')}
                     </tbody>
                 </table>
             `;
         }
+    }
+
+    function markInvoicePaid(invNo) {
+        const list = getHistory();
+        const idx = list.findIndex(item => item.invNo === invNo);
+        if (idx === -1) return;
+        list[idx].paidAmount = list[idx].finalNet;
+        list[idx].balance = 0;
+        safeStorage.set(HISTORY_KEY, JSON.stringify(list));
+        renderDashboard();
+        renderLocalClientStats(document.getElementById('mobile').value);
+        showToast(`Invoice #${invNo} marked as PAID`);
+    }
+
+    function sendDueReminder(invNo) {
+        const list = getHistory();
+        const inv = list.find(item => item.invNo === invNo);
+        if (!inv) return;
+        const cleanMob = String(inv.mob || '').replace(/\D/g, '');
+        if (cleanMob.length < 10) return showToast('Valid mobile number not found');
+        const due = Number(inv.balance || 0);
+        const upiLink = `upi://pay?pa=${UPI_ID}&pn=${BRAND_NAME}&am=${due.toFixed(2)}&cu=INR`;
+        let msg = `Hello *${inv.name || 'Valued Client'}*,\n`;
+        msg += `Friendly payment reminder from *${BRAND_NAME}* for Invoice *#${inv.invNo}* (${inv.displayDate || inv.billDate || ''}).\n\n`;
+        msg += `• Total Amount: *₹${Number(inv.finalNet || 0).toLocaleString()}*\n`;
+        msg += `• Pending Balance: *₹${due.toLocaleString()}*\n\n`;
+        msg += `Pay quickly via UPI:\n${upiLink}\n`;
+        msg += `UPI ID: \`${UPI_ID}\`\n\nThank you!\n*Team ${BRAND_NAME}*`;
+        window.open(`https://wa.me/91${cleanMob}?text=${encodeURIComponent(msg)}`);
     }
 
     function exportDashJSON() {
@@ -3009,3 +3137,4 @@
 </script>
 </body>
 </html>
+```
