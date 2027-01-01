@@ -991,6 +991,97 @@
             font-weight: 700;
         }
 
+        /* --- NEW: History Drawer & Extra Utilities Styles (Zero interference with existing UI) --- */
+        .history-list {
+            max-height: 420px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .history-item {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .history-item:hover {
+            border-color: var(--brand-orange);
+            background: var(--surface);
+        }
+        .history-item-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .history-inv-no {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--brand-orange);
+            letter-spacing: 0.5px;
+        }
+        .history-client {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .history-sub {
+            font-size: 11px;
+            color: var(--ink-muted);
+        }
+        .history-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .history-amt {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .history-status {
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-top: 3px;
+        }
+        .history-status.paid {
+            background: #16a34a1f;
+            color: #16a34a;
+        }
+        .history-status.due {
+            background: rgba(255, 122, 0, 0.14);
+            color: var(--brand-orange);
+        }
+        .inv-preview-hint {
+            font-size: 11px;
+            color: var(--brand-orange);
+            font-weight: 700;
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        @media print {
+            body { background: #fff !important; padding: 0 !important; }
+            .app-container { border: none !important; box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
+            .header, .app-body > *:not(#invoiceArea), .shortcuts-bar, #toast, .auto-save-badge, .modal-overlay { display: none !important; }
+            #invoiceArea { display: block !important; margin: 0 !important; overflow: visible !important; }
+            .invoice-card { box-shadow: none !important; border: none !important; margin: 0 auto !important; }
+        }
+
         @media (max-width: 768px) {
             body { padding: 14px; }
             .header { padding: 24px 20px; }
@@ -1051,6 +1142,26 @@
     </div>
 </div>
 
+<!-- NEW: Recent 25 Invoices History Modal -->
+<div id="historyModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 540px;">
+        <div class="modal-header-black" style="padding: 24px 28px; text-align: left; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h3 style="margin: 0; font-size: 17px; color: #FFFFFF;">Recent Invoices</h3>
+                <p style="margin: 2px 0 0; font-size: 11px; color: #A1A1AA;">Last 25 generated invoices • Tap to load</p>
+            </div>
+            <button class="icon-btn" onclick="closeHistoryModal()" style="width: 36px; height: 36px; font-size: 14px;">✕</button>
+        </div>
+        <div class="modal-body" style="padding: 20px 24px 24px;">
+            <div id="historyList" class="history-list"></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="btn-action btn-secondary" onclick="clearHistory()">Clear History</button>
+                <button class="btn-action btn-main" onclick="closeHistoryModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="app-container">
     <!-- Solid Black Editorial Header with InfiniteBB White Logo -->
     <div class="header">
@@ -1059,6 +1170,7 @@
             <p class="header-tagline">Envisioning What's Next</p>
         </div>
         <div class="header-btns">
+            <button class="icon-btn" onclick="openHistoryModal()" title="Recent Invoices (Last 25)">↺</button>
             <button class="icon-btn" onclick="clearForm()" title="Clear Form (Alt+C)">✕</button>
             <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">◐</button>
         </div>
@@ -1088,7 +1200,32 @@
             </div>
             <div class="input-group">
                 <label>Billing Date</label>
-                <input type="date" id="billDate" onchange="saveDraft()">
+                <input type="date" id="billDate" onchange="updateInvoiceNoPreview(); saveDraft()">
+            </div>
+        </div>
+
+        <!-- NEW: Attn. (Contact Person) directly below Customer Name + Optional Manual Invoice No. -->
+        <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
+            <div class="input-group">
+                <label>Attn. (Contact Person)</label>
+                <input type="text" id="attnName" placeholder="e.g. Rahul Sharma (Optional)" oninput="saveDraft()">
+            </div>
+            <div class="input-group">
+                <label>Manual Invoice # (Optional)</label>
+                <input type="number" id="manualInvNum" placeholder="e.g. 28 → B028-DDMMYY" min="1" oninput="updateInvoiceNoPreview(); saveDraft()">
+                <div id="invNoPreview" class="inv-preview-hint"></div>
+            </div>
+        </div>
+
+        <!-- NEW: Optional Client Email/GSTIN & Due Date for more professional invoices -->
+        <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
+            <div class="input-group">
+                <label>Client Email / GSTIN (Optional)</label>
+                <input type="text" id="clientMeta" placeholder="e.g. billing@brand.com or GSTIN" oninput="saveDraft()">
+            </div>
+            <div class="input-group">
+                <label>Due Date (Optional)</label>
+                <input type="date" id="dueDate" onchange="saveDraft()">
             </div>
         </div>
 
@@ -1177,6 +1314,7 @@
             <button class="btn-action btn-main" onclick="shareWhatsApp()">Send to WhatsApp</button>
             <button class="btn-action btn-secondary" onclick="downloadInvoice()">Save Invoice PNG</button>
             <button class="btn-action btn-secondary" onclick="downloadReceipt()">Save Receipt PNG</button>
+            <button class="btn-action btn-secondary" onclick="window.print()">Print / Save PDF</button>
         </div>
 
         <div id="invoiceArea" class="invoice-outer"></div>
@@ -1203,6 +1341,8 @@
     const SHEET_API = "https://script.google.com/macros/s/AKfycbz7L7LsHuTui703d62Yt4PO4Wtw69a4ALM-eVJqJmalwYcygLgq6EPPS8kuwRQNh28dcQ/exec";
     const BRAND_LOGO = "https://i.ibb.co/dsgHCxMY/20261220-082625.png";
     const DRAFT_KEY = "ibb_bill_draft_v2";
+    const HISTORY_KEY = "ibb_invoice_history_v1";
+    const MAX_HISTORY = 25;
 
     const inventory = [
         {name:"Classic Poster Design", price:499, gst:18},
@@ -1230,6 +1370,7 @@
     let isLoadingDraft = false;
     let cachedLogoDataUrl = null;
     let logoPreloadPromise = null;
+    let lastGeneratedInvNo = "";
 
     // Safe localStorage wrapper to prevent errors in restricted browsers/WebViews
     const safeStorage = {
@@ -1251,6 +1392,40 @@
         const month = String(now.getMonth() + 1).padStart(2, '0');
         const day = String(now.getDate()).padStart(2, '0');
         return `${year}-${month}-${day}`;
+    }
+
+    // NEW: Build custom invoice number in format B028-DDMMYY when manual number is given
+    function buildInvoiceNumber(manualVal, dateISO) {
+        const trimmed = (manualVal || "").toString().trim();
+        const d = dateISO ? new Date(dateISO + 'T00:00:00') : new Date();
+        if (trimmed) {
+            const padded = trimmed.replace(/\D/g, '').padStart(3, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yy = String(d.getFullYear()).slice(-2);
+            return {
+                invNo: `B${padded}-${dd}${mm}${yy}`,
+                recNo: `R${padded}-${dd}${mm}${yy}`
+            };
+        }
+        const dateStr = d.getFullYear().toString() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+        const randNum = Math.floor(Math.random() * 90 + 10);
+        return {
+            invNo: "IBB-" + dateStr + "-" + randNum,
+            recNo: "REC-" + dateStr + "-" + randNum
+        };
+    }
+
+    function updateInvoiceNoPreview() {
+        const el = document.getElementById('invNoPreview');
+        if (!el) return;
+        const val = document.getElementById('manualInvNum').value.trim();
+        const dateISO = document.getElementById('billDate').value;
+        if (val) {
+            el.innerText = `Format: ${buildInvoiceNumber(val, dateISO).invNo}`;
+        } else {
+            el.innerText = '';
+        }
     }
 
     // Preload white InfiniteBB logo as a CORS-clean DataURL so html2canvas always prints it in PNG downloads
@@ -1395,6 +1570,102 @@
         location.reload();
     }
 
+    // --- NEW: Recent 25 Invoices History Functions ---
+    function getHistory() {
+        try {
+            const raw = safeStorage.get(HISTORY_KEY);
+            const arr = raw ? JSON.parse(raw) : [];
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveToHistory(entry) {
+        let list = getHistory();
+        // Remove duplicate if same invoice number regenerated
+        list = list.filter(item => item.invNo !== entry.invNo);
+        list.unshift(entry);
+        if (list.length > MAX_HISTORY) {
+            list = list.slice(0, MAX_HISTORY);
+        }
+        safeStorage.set(HISTORY_KEY, JSON.stringify(list));
+    }
+
+    function openHistoryModal() {
+        const modal = document.getElementById('historyModal');
+        const listEl = document.getElementById('historyList');
+        const list = getHistory();
+
+        if (list.length === 0) {
+            listEl.innerHTML = `<div style="text-align:center; padding:32px 16px; color:var(--ink-muted); font-size:13px;">No saved invoices yet.<br>Generate an invoice and it will appear here automatically.</div>`;
+        } else {
+            listEl.innerHTML = list.map((item, idx) => `
+                <div class="history-item" onclick="loadFromHistory(${idx})">
+                    <div class="history-item-meta">
+                        <span class="history-inv-no">#${item.invNo}</span>
+                        <span class="history-client">${item.name || 'Valued Client'}${item.attn ? ' • Attn: ' + item.attn : ''}</span>
+                        <span class="history-sub">${item.displayDate || ''} • ${item.items ? item.items.length : 0} item(s)</span>
+                    </div>
+                    <div class="history-right">
+                        <div class="history-amt">₹${Number(item.finalNet || 0).toLocaleString()}</div>
+                        <span class="history-status ${item.balance <= 0 ? 'paid' : 'due'}">${item.balance <= 0 ? 'PAID' : 'DUE'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        modal.style.display = 'flex';
+    }
+
+    function closeHistoryModal() {
+        document.getElementById('historyModal').style.display = 'none';
+    }
+
+    function clearHistory() {
+        safeStorage.remove(HISTORY_KEY);
+        openHistoryModal();
+        showToast("Invoice history cleared");
+    }
+
+    function loadFromHistory(index) {
+        const list = getHistory();
+        const item = list[index];
+        if (!item) return;
+
+        isLoadingDraft = true;
+        document.getElementById('customer').value = item.name || "";
+        document.getElementById('mobile').value = item.mob || "";
+        document.getElementById('attnName').value = item.attn || "";
+        document.getElementById('clientMeta').value = item.clientMeta || "";
+        document.getElementById('billDate').value = item.billDate || getTodayISO();
+        document.getElementById('dueDate').value = item.dueDate || "";
+        document.getElementById('manualInvNum').value = item.manualInvNum || "";
+        document.getElementById('gstEnabled').checked = !!item.gstEnabled;
+        document.getElementById('discount').value = item.discount ?? 0;
+        document.getElementById('advAmount').value = item.advAmt ?? 0;
+        document.getElementById('paidAmount').value = item.paidAmount ?? 0;
+        document.getElementById('quickPayAmount').value = item.quickPayAmount || "";
+        if (item.mode) document.getElementById('paymentMode').value = item.mode;
+        document.getElementById('customNotes').value = item.notes || "";
+
+        const container = document.getElementById('itemsContainer');
+        container.innerHTML = '';
+        if (Array.isArray(item.items) && item.items.length > 0) {
+            item.items.forEach(i => addItemRow(i));
+        } else {
+            addItemRow();
+        }
+
+        validateMobile();
+        updateInvoiceNoPreview();
+        updateCalculations();
+        isLoadingDraft = false;
+
+        closeHistoryModal();
+        showToast(`Loaded Invoice #${item.invNo}`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function init() {
         if (safeStorage.get('ibb_tut_seen') === 'true') {
             document.getElementById('tutorialOverlay').style.display = 'none';
@@ -1416,6 +1687,7 @@
         if (!loadDraft()) {
             addItemRow();
         }
+        updateInvoiceNoPreview();
     }
 
     function addItemRow(data = {name: "", qty: 1, rate: 0, discount: 0}) {
@@ -1515,8 +1787,8 @@
         }
     }
 
-    function getFormattedDate() {
-        const inputDate = document.getElementById('billDate').value;
+    function getFormattedDate(customISO) {
+        const inputDate = customISO !== undefined ? customISO : document.getElementById('billDate').value;
         const d = inputDate ? new Date(inputDate + 'T00:00:00') : new Date();
         return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     }
@@ -1528,17 +1800,31 @@
         const balance = Math.max(0, calc.finalNet - paid);
         const status = balance <= 0 ? "PAID" : "DUE";
 
-        const now = new Date();
-        const dateStr = now.getFullYear().toString() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
-        const randNum = Math.floor(Math.random() * 90 + 10);
-
-        const invNo = "IBB-" + dateStr + "-" + randNum;
-        const recNo = "REC-" + dateStr + "-" + randNum;
+        const billDateISO = document.getElementById('billDate').value;
+        const manualInvNum = document.getElementById('manualInvNum').value.trim();
+        const { invNo, recNo } = buildInvoiceNumber(manualInvNum, billDateISO);
+        lastGeneratedInvNo = invNo;
 
         const customer = document.getElementById('customer').value || "Valued Client";
+        const attnName = document.getElementById('attnName').value.trim();
+        const clientMeta = document.getElementById('clientMeta').value.trim();
+        const dueDateISO = document.getElementById('dueDate').value;
         const mobile = document.getElementById('mobile').value;
         const displayDate = getFormattedDate();
         const paymentMode = document.getElementById('paymentMode').value;
+
+        const attnHtml = attnName
+            ? `<p style="margin:2px 0 0; color:#52525B; font-size:12px;">Attn: <b style="color:#000000;">${attnName}</b></p>`
+            : '';
+        const clientMetaHtml = clientMeta
+            ? `<p style="margin:2px 0 0; color:#71717A; font-size:11px;">${clientMeta}</p>`
+            : '';
+        const dueDateColHtml = dueDateISO
+            ? `<div class="inv-meta-col" style="border-left:1px solid #E4E4E7; padding-left:28px;">
+                   <p style="margin:0 0 4px; color:#FF7A00; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Due Date</p>
+                   <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${getFormattedDate(dueDateISO)}</p>
+               </div>`
+            : '';
 
         const notesVal = document.getElementById('customNotes').value.trim();
         const notesHTML = notesVal
@@ -1547,11 +1833,13 @@
 
         let itemsHtml = "";
         let rowIndex = 0;
+        const savedItems = [];
         document.querySelectorAll('.item-row').forEach(row => {
             const n = row.querySelector('.row-name').value;
             const q = parseFloat(row.querySelector('.row-qty').value) || 0;
             const r = parseFloat(row.querySelector('.row-rate').value) || 0;
             const d = parseFloat(row.querySelector('.row-disc').value) || 0;
+            savedItems.push({ name: n, qty: q, rate: r, discount: d });
             let lineTotal = (q * r) - d;
             if (lineTotal < 0) lineTotal = 0;
 
@@ -1652,13 +1940,16 @@
                     <div class="inv-meta-col">
                         <p style="margin:0 0 4px; color:#FF7A00; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Billed To</p>
                         <p style="margin:0; font-weight:700; font-size:17px; color:#000000;">${customer}</p>
+                        ${attnHtml}
                         <p style="margin:2px 0 0; color:#52525B; font-size:13px;">+91 ${mobile || '—'}</p>
+                        ${clientMetaHtml}
                     </div>
                     <div class="inv-meta-right">
                         <div class="inv-meta-col">
                             <p style="margin:0 0 4px; color:#71717A; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Date of Issue</p>
                             <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${displayDate}</p>
                         </div>
+                        ${dueDateColHtml}
                         <div class="inv-meta-col" style="border-left:1px solid #E4E4E7; padding-left:28px;">
                             <p style="margin:0 0 4px; color:#71717A; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Payment Mode</p>
                             <p style="margin:0; font-weight:700; font-size:14px; color:#000000;">${paymentMode}</p>
@@ -1746,7 +2037,9 @@
                     <div class="inv-meta-col">
                         <p style="margin:0 0 4px; color:#FF7A00; font-weight:700; text-transform:uppercase; font-size:9px; letter-spacing:1.8px;">Received From</p>
                         <p style="margin:0; font-weight:700; font-size:17px; color:#000000;">${customer}</p>
+                        ${attnHtml}
                         <p style="margin:2px 0 0; color:#52525B; font-size:13px;">+91 ${mobile || '—'}</p>
+                        ${clientMetaHtml}
                     </div>
                     <div class="inv-meta-right">
                         <div class="inv-meta-col">
@@ -1822,12 +2115,37 @@
             }
         }
 
+        // NEW: Save to Last 25 Invoices History in localStorage
+        saveToHistory({
+            invNo,
+            recNo,
+            displayDate,
+            billDate: billDateISO,
+            dueDate: dueDateISO,
+            manualInvNum,
+            name: customer,
+            attn: attnName,
+            clientMeta,
+            mob: mobile,
+            gstEnabled: document.getElementById('gstEnabled').checked,
+            discount: document.getElementById('discount').value,
+            advAmt: document.getElementById('advAmount').value,
+            paidAmount: document.getElementById('paidAmount').value,
+            quickPayAmount: document.getElementById('quickPayAmount').value,
+            mode: paymentMode,
+            notes: notesVal,
+            items: savedItems,
+            finalNet: calc.finalNet,
+            balance
+        });
+
         document.getElementById('afterButtons').style.display = 'grid';
         area.scrollIntoView({ behavior: 'smooth' });
     }
 
     async function shareWhatsApp() {
         const name = document.getElementById('customer').value || "Valued Client";
+        const attnName = document.getElementById('attnName').value.trim();
         let mobile = document.getElementById('mobile').value.replace(/\D/g, "");
         const total = document.getElementById('txtGrandTotal').innerText;
         const disc = document.getElementById('txtDiscount').innerText;
@@ -1863,7 +2181,9 @@
         msg += `_${BRAND_TAGLINE}_\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
         msg += `Hello *${name}*,\n`;
+        if (attnName) msg += `Attn: *${attnName}*\n`;
         msg += `Thank you for choosing *${BRAND_NAME}*. Please find your billing summary below:\n\n`;
+        if (lastGeneratedInvNo) msg += `🧾 *Invoice #:* ${lastGeneratedInvNo}\n`;
         msg += `📅 *Date:* ${getFormattedDate()}\n`;
         msg += `📱 *Mobile:* +91 ${mobile}\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
@@ -1985,6 +2305,10 @@
         const draftData = {
             savedDate: getTodayISO(),
             name: document.getElementById('customer').value,
+            attn: document.getElementById('attnName').value,
+            clientMeta: document.getElementById('clientMeta').value,
+            dueDate: document.getElementById('dueDate').value,
+            manualInvNum: document.getElementById('manualInvNum').value,
             mob: document.getElementById('mobile').value,
             gstEnabled: document.getElementById('gstEnabled').checked,
             discount: document.getElementById('discount').value,
@@ -2015,6 +2339,10 @@
             isLoadingDraft = true;
 
             document.getElementById('customer').value = d.name || "";
+            document.getElementById('attnName').value = d.attn || "";
+            document.getElementById('clientMeta').value = d.clientMeta || "";
+            document.getElementById('dueDate').value = d.dueDate || "";
+            document.getElementById('manualInvNum').value = d.manualInvNum || "";
             document.getElementById('mobile').value = d.mob || "";
 
             // Always keep billing date fresh to today's date (never stuck on an old saved date)
@@ -2038,6 +2366,7 @@
             }
 
             validateMobile();
+            updateInvoiceNoPreview();
             updateCalculations();
             return true;
         } catch (e) {
